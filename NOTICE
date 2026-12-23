@@ -1,0 +1,33 @@
+Erdős Problem #307 (Four-Prime Odd Side >= 145 and Two-Tail Mod-4 Exclusion) — Lean 4 Proofs
+Copyright 2026 Nicolas Fernando Martini
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party notice:
+
+The problem statement and barrier signature. The equation
+`1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)` and the barrier statement `erdos307_barrier_59`
+match `Erdos307.erdos_307` and `Erdos307.erdos_307.barrier` verbatim from
+google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/307.lean, pinned at commit
+c92e9b90b5f9d2f433d49516ab938480f6260764 (file last modified in commit
+2f4e7be560d25fe5f4abb11bed52a7e7dc0776ab, git blob 2a3c049f3f56a92b2092ac325fcceeb0fd226623):
+  https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/ErdosProblems/307.lean
+  Original file SHA-256: 226b9308d37e2c12bcdf89e306aeb0ede3a3ef3b201d70afdb9bc9d419a0fabf
+  Original file size: 4899 bytes
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
+A verbatim copy of that file is stored as upstream/FormalConjectures-ErdosProblems-307.lean.txt;
+it is not imported and not compiled, and its SHA-256 digest is verified by scripts/check_statements.py.
+
+Prior formalizations credited (not imported and not copied as dependencies):
+- Vico Bonfioli, ElVec1o/erdos307 (v1.78.4, commit a46fe878, Zenodo 25340481): `erdos_307.barrier`,
+  `OneModFour.lean` (global mod-4 law), and `giant_b` in `lean/Erdos307/Giant.lean` (sorry-free Lean 4
+  odd 4-prime bound >= 132).
+- Yicheng Qiao, YichengQiao/erdos307-lean (commit 658eb1e6): `erdos307_sixtyone` (|P ∪ Q| >= 61)
+  and `norm_character` (both mod-4 classes, ported self-containedly here as `twoTail_norm_character`).
+- D. Phillips, duggiephresh/erdos-307 (Zenodo 25167882): C57 (mod-4 law) and C116 (refereed odd
+  4-prime bound >= 142 and uncertified conditional corollary >= 145).
+- Zi Ye & Weiqi Tao, yeezy888/erdos307-lean (v1.0.0, commit ed54d9ad, Zenodo 25437792): general
+  frontier (max >= 617, min prod > 9.35e62, AB > 10^126, general 4-prime `four_force_68`).
+- Semih Sancar, SemihSancarLabs/erdos307-four-primes (commit fb3b8875): even 4-prime bound >= 68.

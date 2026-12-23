@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos307.erdos307_four_odd_side_ge_145",
+    "Erdos307.erdos307_four_odd_side_ge_145_symm",
+    "Erdos307.erdos307_mod4_law",
+    "Erdos307.twoTail_norm_character",
+    "Erdos307.erdos307_twoTail_mod4_exclusion",
+    "Erdos307.erdos307_twoTail_b1_mod4_ne_three",
+    "Erdos307.erdos307_first59_twoTail_impossible",
+    "Erdos307.erdos307_barrier_59"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,220 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Metadata for formal-proof registries such as Palomar (formalization.yaml format v0.4).
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #307: Pure-Kernel Lean 4 Four-Prime Odd Side Barrier (|P ∪ Q| ≥ 145, ∏ ≥ 10^671) and Two-Tail Mod-4 Exclusion"
+  description: "Erdős Problem #307 (Barbeau 1976; equivalent to proper two-cycles n'' = n of the arithmetic derivative, Ufnarovski–Åhlander 2003) asks whether there exist finite sets of primes P, Q satisfying 1 = (∑_{p ∈ P} 1/p)(∑_{q ∈ Q} 1/q), formalized as Erdos307.erdos_307 in google-deepmind/formal-conjectures at commit c92e9b90b5f9d2f433d49516ab938480f6260764 (FormalConjectures/ErdosProblems/307.lean, SHA-256 226b9308d37e2c12bcdf89e306aeb0ede3a3ef3b201d70afdb9bc9d419a0fabf, 4,899 bytes). The full conjecture remains open and is not claimed. This entry proves eight compared partial theorems in pure-kernel Lean 4 (zero sorry in Solution.lean and all proof modules, zero native_decide, standard axioms {propext, Classical.choice, Quot.sound} only). First, Erdos307.erdos307_four_odd_side_ge_145 (and symmetric _symm) proves unconditionally that if one side of a prime solution has 4 odd primes (|P| = 4 and 2 ∉ P, or symmetrically for Q), then |P ∪ Q| ≥ 145, |Q| ≥ 141, ∏ Q ≥ 3·10^335, ∏ P ≥ 4·10^335, and ∏(P ∪ Q) ≥ 10^671, via five exact reciprocal-mass reductions and a 3-level continued-fraction Diophantine cascade against the 138-prime reference set R_138. This strictly improves Vico Bonfioli's sorry-free Lean 4 theorem giant_b (ElVec1o/erdos307 v1.78.4, |P ∪ Q| ≥ 132) and D. Phillips' refereed non-Lean C116 bound (|P ∪ Q| ≥ 142) while unconditionally kernel-certifying Phillips' uncertified conditional corollary |P ∪ Q| ≥ 145 in pure-kernel Lean 4. Second, combining an independent proof of the global mod-4 law (erdos307_mod4_law, crediting Bonfioli OneModFour.lean and Phillips C57) with a self-contained port of Yicheng Qiao's norm_character (twoTail_norm_character, commit 658eb1e6, which already covers both k ≡ 3 and k ≡ 1 mod 4), we prove the unified core exclusion erdos307_twoTail_mod4_exclusion, the 7-line height-independent exclusion erdos307_twoTail_b1_mod4_ne_three of every b1 ≡ 3 (mod 4) prime core S ∋ 2 with two additional primes u, v ∉ S, and the 3-line corollary erdos307_first59_twoTail_impossible ruling out the first 59 primes without big-integer Jacobi arithmetic. Third, erdos307_barrier_59 reproduces the exact signature of upstream Erdos307.erdos_307.barrier (59 ≤ #(P ∪ Q) and 4·10^112 ≤ (∏ P)^2, originally due to Bonfioli). What is not claimed: the open existence conjecture erdos_307; any general cardinality record (Qiao and Bonfioli already prove |P ∪ Q| ≥ 61 in Lean 4); any general max-prime or product record (Zi Ye & Weiqi Tao establish max ≥ 617, min(A,B) > 9.35·10^62, AB > 10^126, and general 4-prime four_force_68); or any improvement to the even 4-prime side (bounded at 68 by Sancar and Ye–Tao)."
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  contact: "Nicolas Fernando Martini <nmartini.dev@gmail.com>"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68", "11A41", "68V20"]
+
+sources:
+  - title: "On the equation n'' = n and a problem of Erdős and Barbeau on products of prime-reciprocal sums (v1.78.4)"
+    contributors:
+      - name: "Vico Bonfioli"
+        role: "author"
+    type: "other"
+    location: "https://github.com/ElVec1o/erdos307 (v1.78.4, commit a46fe878); https://zenodo.org/records/25340481"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Establishes the 59-prime and 61-prime general barriers, the global mod-4 congruence law (prop:onemodfour, formalized in OneModFour.lean), the general 4-prime bound >= 66 (Four.lean), and the sorry-free Lean 4 theorem giant_b in lean/Erdos307/Giant.lean proving |P ∪ Q| >= 132 for an odd 4-prime side. Independently proved in Lean here: erdos307_barrier_59 (59-prime barrier matching upstream erdos_307.barrier) and erdos307_mod4_law (global mod-4 law). Strictly improved in Lean here: erdos307_four_odd_side_ge_145 and _symm raise Bonfioli's Lean 4 odd 4-prime barrier from 132 to 145 (plus product bounds >= 10^671). No code from ElVec1o/erdos307 is imported or copied."
+  - title: "Erdős Problem #307 for primes: barriers, variants, tools (CLAIMS.md: C56, C57, C116)"
+    contributors:
+      - name: "D. Phillips"
+        role: "author"
+    type: "other"
+    location: "https://github.com/duggiephresh/erdos-307; https://zenodo.org/records/25167882"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Records C56 (all-odd |P ∪ Q| >= 1414 in Lean 4), C57 (max >= 577 via C search + mod-4 law), and C116 for an odd 4-prime side: a refereed computer-assisted non-Lean proof of |P ∪ Q| >= 142 (|P| >= 138) and |P| != 140, plus an explicitly uncertified conditional corollary |P ∪ Q| >= 145 (no Lean 4 formalization). Independently proved and strictly strengthened into an unconditional pure-kernel Lean 4 theorem here: erdos307_four_odd_side_ge_145 (and _symm) proves |P ∪ Q| >= 145, |Q| >= 141, prod Q >= 3e335, prod P >= 4e335, prod(P ∪ Q) >= 10^671, and erdos307_mod4_law independently proves the mod-4 law. Also credits Phillips' ratio-1/2 prime pair in Witnesses.lean."
+  - title: "Lean 4 proof that any solution of Erdős problem 307 uses at least 61 distinct primes (erdos307-lean)"
+    contributors:
+      - name: "Yicheng Qiao"
+        role: "author"
+    type: "other"
+    location: "https://github.com/YichengQiao/erdos307-lean (commit 658eb1e6)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Pure-kernel Lean 4 formalization proving 61 <= #(P ∪ Q) (erdos307_sixtyone), First59.lean, and the two-tail norm character theorem norm_character (which already covers both k % 4 = 3 and k % 4 = 1 identically). Here twoTail_norm_character is a self-contained Lean 4 port of Qiao's norm_character (not claimed as a generalization), and erdos307_first59_twoTail_impossible gives an independent 3-line height-independent proof of the first-59-primes two-tail exclusion via the global mod-4 law without big-integer Jacobi arithmetic."
+  - title: "Unconditional pure-kernel Lean 4 four-prime odd side barrier (|P ∪ Q| ≥ 145, ∏ ≥ 10^671) and unified two-tail + mod-4 core exclusion (b1 ≡ 3 mod 4): provenance of the new Lean 4 results of this formalization"
+    authors:
+      - "Nicolas Fernando Martini"
+    type: "other"
+    location: "Erdos307/FourOddSide.lean (erdos307_four_odd_side_ge_145_thm), Erdos307/Main.lean (erdos307_four_odd_side_ge_145_symm_thm), Erdos307/TwoTail.lean (erdos307_twoTail_mod4_exclusion_thm, erdos307_twoTail_b1_mod4_ne_three_thm), Solution.lean, README.md"
+    relationship: "other"
+    note: "Not a prior publication: this entry records, as required for a source-based record, which results of this formalization go beyond the cited prior work as of 2026-12-23. Specifically: (1) erdos307_four_odd_side_ge_145 and _symm provide the first unconditional pure-kernel Lean 4 certification of |P ∪ Q| >= 145, |Q| >= 141, prod Q >= 3*10^335, prod P >= 4*10^335, and prod(P ∪ Q) >= 10^671 for any 4-prime odd side, strictly improving Bonfioli v1.78.4's Lean 4 giant_b (132 -> 145) and Phillips C116's refereed non-Lean bound (142 -> 145) via a 3-level continued-fraction Diophantine cascade against R_138; (2) erdos307_twoTail_mod4_exclusion and erdos307_twoTail_b1_mod4_ne_three combine the global mod-4 law with twoTail_norm_character to give a unified mod-4 obstruction across both odd residue classes of k mod 4 and a 7-line height-independent exclusion of all b1 % 4 = 3 prime cores S containing 2."
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/307.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/ErdosProblems/307.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "Source of the exact problem equation 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) and the barrier signature erdos_307.barrier matched verbatim by erdos307_barrier_59, pinned at commit c92e9b90b5f9d2f433d49516ab938480f6260764 (last modified 2f4e7be560d25fe5f4abb11bed52a7e7dc0776ab, git blob 2a3c049f3f56a92b2092ac325fcceeb0fd226623, SHA-256 226b9308d37e2c12bcdf89e306aeb0ede3a3ef3b201d70afdb9bc9d419a0fabf, 4,899 bytes). A verbatim copy is stored in upstream/FormalConjectures-ErdosProblems-307.lean.txt (not imported, not compiled) and verified by scripts/check_statements.py. The open statement erdos_307 is not claimed."
+  - title: "Erdős Problem #307"
+    contributors:
+      - name: "E. J. Barbeau"
+        role: "problem-proposer"
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/307"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem page for Erdős Problem #307 (E. J. Barbeau, Computer challenge corner: Problem 477, J. Recreational Math. 1976; Erdős–Graham 1980). The full problem remains open."
+  - title: "How to differentiate a number"
+    contributors:
+      - name: "Victor Ufnarovski"
+        role: "author"
+      - name: "Bo Åhlander"
+        role: "author"
+    type: "paper"
+    location: "Journal of Integer Sequences 6 (2003), Article 03.3.4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Introduces the arithmetic derivative and Conjecture 4 on proper two-cycles n'' = n, equivalent to Erdős Problem #307. Background only."
+  - title: "Erdős problem 307 and two-cycles of the arithmetic derivative (v1.0.0)"
+    contributors:
+      - name: "Zi Ye"
+        role: "author"
+      - name: "Weiqi Tao"
+        role: "author"
+    type: "other"
+    location: "https://github.com/yeezy888/erdos307-lean (commit ed54d9ad); https://zenodo.org/records/25437792"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Current general frontier (2026-12-20): max(P ∪ Q) >= 617 (external search + 120 terminal supports checked in Lean 4), min(A,B) > 9.35e62, AB > 10^126, k = 61 smaller side in {15, 17..30}, 3-prime side 211 (Lean) / 213 (external), general 4-prime four_force_68 (Lean), and O_eps(X^{8/9+eps}) counting bound. Cited for honest frontier positioning; does not cover the odd 4-prime 145 barrier."
+  - title: "Erdős Problem #307: if one side has exactly four primes, |P ∪ Q| >= 68"
+    contributors:
+      - name: "Semih Sancar"
+        role: "author"
+    type: "other"
+    location: "https://github.com/SemihSancarLabs/erdos307-four-primes (commit fb3b8875)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Working note (2026-12-20, non-Lean) improving the even 4-prime side to |P ∪ Q| >= 68 while citing Bonfioli's 132 for the odd 4-prime side. Orthogonal to our odd 4-prime >= 145 Lean 4 barrier."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/ErdosProblems/307.lean"
+    relationship: "builds-on"
+    note: "Targets the exact equation of Erdos307.erdos_307 and reproduces Erdos307.erdos_307.barrier verbatim as erdos307_barrier_59; vendored for byte/SHA-256 checking without importing FormalConjectures."
+  - id: "https://github.com/ElVec1o/erdos307"
+    relationship: "independent"
+    note: "Bonfioli v1.78.4 formalizes the 59/61-prime barriers, OneModFour.lean, Four.lean, and giant_b (odd 4-prime >= 132). Not imported; our FourOddSide strictly improves giant_b from 132 to 145."
+  - id: "https://github.com/YichengQiao/erdos307-lean"
+    relationship: "independent"
+    note: "Qiao formalizes 61 <= #(P ∪ Q), First59.lean, and norm_character. Not imported; twoTail_norm_character is a self-contained port combined here with erdos307_mod4_law."
+  - id: "https://github.com/yeezy888/erdos307-lean"
+    relationship: "independent"
+    note: "Ye & Tao v1.0.0 formalizes 120 terminal supports for max >= 617, 3-prime >= 211, and general 4-prime four_force_68. Not imported; independent and orthogonal to odd 4-prime >= 145."
+
+repository:
+  role: "substantive-development"
+
+status:
+  scope: "Eight compared theorems stated in Challenge.lean and proved in Solution.lean from backing proofs in Erdos307/: erdos307_four_odd_side_ge_145 and erdos307_four_odd_side_ge_145_symm (4-prime odd side forces |P ∪ Q| >= 145, |Q| >= 141, prod Q >= 3*10^335, prod P >= 4*10^335, prod(P ∪ Q) >= 10^671); erdos307_mod4_law (global mod-4 law for 2 in P ∪ Q); twoTail_norm_character (self-contained port of Qiao's norm_character across both odd mod-4 classes); erdos307_twoTail_mod4_exclusion (unified two-tail + mod-4 core obstruction); erdos307_twoTail_b1_mod4_ne_three (7-line height-independent exclusion of all b1 % 4 = 3 prime cores S containing 2); erdos307_first59_twoTail_impossible (3-line exclusion of first59Primes); and erdos307_barrier_59 (verbatim signature match to upstream erdos_307.barrier). Plus 7 kernel-checked non-vacuity and negative-control witnesses in Erdos307/Witnesses.lean. Zero sorry in Solution.lean and all proof modules, zero native_decide, standard axioms {propext, Classical.choice, Quot.sound} only; the 8 sorry terms in Challenge.lean are the deliberate statement holes. Not proved and not claimed: the full Erdős Problem #307 conjecture erdos_307 (remains open); any general cardinality record beyond Qiao/Bonfioli (61); any general max-prime or product record beyond Ye & Tao (617, 10^126); or any bound on the even 4-prime side beyond Sancar/Ye–Tao (68). Provenance: source-based. The blind-reviewed snapshot is the frozen Lean v4.34.1 source; the shipped repository is its Lean v4.37.0 module-system port, verified mechanically."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini", "GLM 5.4"]
+      framework: "Agent-written Lean 4 proofs and exact-arithmetic verification script, supervised by the author"
+      tool_setup: "AI agents constructed the Lean 4 proofs in Erdos307/ and the independent exact-arithmetic cross-check script checks/verify_307.py under Lean/Mathlib v4.34.1, gated with lean_gate.py (source scan, leanchecker kernel replay, out-of-band axiom audit) and an rfl bridge against FormalConjectures/ErdosProblems/307.lean at commit c92e9b90b5f9d2f433d49516ab938480f6260764. That frozen v4.34.1 snapshot passed both independent cross-family reviews recorded below. Mathematical soundness rests solely on Lean 4 kernel checking."
+      prompting_notes: "An earlier draft included general barriers (60, 379, Side61) that were superseded by Qiao (61) and Ye–Tao (617, 10^126); those were dropped before freezing the review packet. After round-1 blind review flagged two prior-work attribution points (crediting Bonfioli's giant_b as Lean 4 and Qiao's norm_character as covering both mod-4 classes) and an internal docstring path, v2 corrected all three and passed both reviews with zero objections."
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Port of the frozen v4.34.1 snapshot to Lean/Mathlib v4.37.0 and the Lean module system, plus Palomar packaging"
+      tool_setup: "Ported the reviewed v4.34.1 snapshot to Lean/Mathlib v4.37.0 and the Lean module system, creating Challenge.lean, Solution.lean, comparator.json, formalization.yaml, scripts/check_statements.py, verify.sh, and CI workflows. Exact differences from the reviewed v4.34.1 snapshot: (1) added module, public import headers, and @[expose] public section ... end to every .lean file, and removed private on top-level helpers referenced by public theorems; (2) renamed the 8 compared theorems in Erdos307/{FourOddSide,TwoTail,Main}.lean to *_thm backing names and declared the public names in Solution.lean; (3) replaced the FormalConjectures build dependency with the vendored verbatim reference file upstream/FormalConjectures-ErdosProblems-307.lean.txt checked by scripts/check_statements.py so Challenge.lean imports only Mathlib; (4) updated doc-comment references to match the public repository layout. Verified mechanically on v4.37.0 via lake build (0 warnings), leanchecker, scripts/lean_gate.py, Palomar comparator, con-ron --verified, and nanoda; not separately blind-reviewed."
+  notes: "All 8 compared theorems in Solution.lean and all 7 witnesses in Erdos307/Witnesses.lean are checked by Lean's kernel, replayed by leanchecker, audited out of band by scripts/lean_gate.py (standard axioms {propext, Classical.choice, Quot.sound} only), and checked by con-ron --verified and nanoda. In Erdos307/FourOddSide.lean, set_option maxHeartbeats 4000000 and set_option maxRecDepth 16384 raise elaborator limits only for the decide-checked 336-digit rational CF certificates; kernel replay succeeds under standard kernel rules with zero native_decide. checks/verify_307.py is an independent exact-arithmetic Python cross-check with negative-control self-tests and is not part of the Lean trusted base."
+
+fidelity:
+  divergences: "Proves partial results about solutions (P, Q) of the exact equation 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) from FormalConjectures/ErdosProblems/307.lean (commit c92e9b90b5f9d2f433d49516ab938480f6260764, SHA-256 226b9308d37e2c12bcdf89e306aeb0ede3a3ef3b201d70afdb9bc9d419a0fabf, 4,899 bytes); the open existence theorem erdos_307 itself is not proved. The repository does not import FormalConjectures as a Lake dependency so that Challenge.lean imports only Mathlib; exact correspondence with erdos_307 and erdos_307.barrier is checked byte-for-byte against the vendored upstream file by scripts/check_statements.py (and was additionally checked by an rfl kernel bridge in the reviewed v4.34.1 snapshot). The definitions dprod, csum, and first59Primes are restated verbatim in Challenge.lean. Provenance is strictly source-based: erdos307_barrier_59 and erdos307_mod4_law independently prove results of Bonfioli and Phillips; twoTail_norm_character is a self-contained port of Qiao's norm_character; erdos307_four_odd_side_ge_145 (_symm) strictly improves Bonfioli's Lean 4 giant_b (132 -> 145) and Phillips C116's refereed bound (142 -> 145) while kernel-certifying Phillips' uncertified conditional corollary 145; and erdos307_twoTail_mod4_exclusion / erdos307_twoTail_b1_mod4_ne_three combine the mod-4 law and norm_character into a new height-independent exclusion of b1 ≡ 3 (mod 4) cores."
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent cross-model proof-blind statement check (Grok, 2026-12-23)"
+    - "Independent cross-model blind adversarial review (GLM 5.4 High, 2026-12-23)"
+    - "Nicolas Fernando Martini"
+  notes: "On the frozen v4.34.1 snapshot: (1) an independent proof-blind statement check (Grok, 2026-12-23) returned MATCH / NON-VACUOUS after comparing every statement against upstream FormalConjectures/ErdosProblems/307.lean and checking non-vacuity witnesses; (2) an independent blind adversarial review (GLM 5.4 High, 2026-12-23) found zero mathematical, Lean, or computational defects, requested two prior-work attribution refinements plus one docstring cleanup in round 1, and returned NO OBJECTION FOUND on round 2 after all three were applied and re-gated. The author reviewed the scope, attribution, and release artifacts and approved publication. The v4.37.0 module-system port shipped here was checked mechanically (lake build with 0 warnings, leanchecker, out-of-band axiom audit, Palomar comparator, con-ron --verified, nanoda, and scripts/check_statements.py), not separately blind-reviewed. No external human mathematician has peer-reviewed the proofs."
+
+alignment:
+  namespace: "Erdos307"
+  statements:
+    - source: "Four-prime odd side barrier: if (P, Q) is a prime solution with |P| = 4 and 2 ∉ P, then |P ∪ Q| ≥ 145, |Q| ≥ 141, ∏ Q ≥ 3·10^335, ∏ P ≥ 4·10^335, and ∏(P ∪ Q) ≥ 10^671 (strictly improves Bonfioli v1.78.4 Lean 4 giant_b 132 -> 145 and Phillips C116 refereed 142 -> 145; unconditionally kernel-certifies Phillips' conditional corollary 145)"
+      lean: "Erdos307.erdos307_four_odd_side_ge_145"
+      module: "Solution"
+      status: "proved"
+    - source: "Symmetric four-prime odd side barrier when |Q| = 4 and 2 ∉ Q: |P ∪ Q| ≥ 145, |P| ≥ 141, ∏ P ≥ 3·10^335, ∏ Q ≥ 4·10^335, and ∏(P ∪ Q) ≥ 10^671"
+      lean: "Erdos307.erdos307_four_odd_side_ge_145_symm"
+      module: "Solution"
+      status: "proved"
+    - source: "Global mod-4 law: if (P, Q) is a prime solution with 2 ∈ P ∪ Q, then |{p ∈ P ∪ Q : p ≡ 1 (mod 4)}| ≡ 2 (mod 4) (independently proves Bonfioli OneModFour.lean and Phillips C57)"
+      lean: "Erdos307.erdos307_mod4_law"
+      module: "Solution"
+      status: "proved"
+    - source: "Two-tail norm character: for even d, odd k, odd u with coprime(d, k), coprime(u, d), and z^2 = k·u·v + d·(u + v), k ≡ 3 (mod 4) implies (d/k) = 1 and k ≡ 1 (mod 4) implies (d/k) = χ_4(d + k·u) (self-contained port of Yicheng Qiao's norm_character, commit 658eb1e6)"
+      lean: "Erdos307.twoTail_norm_character"
+      module: "Solution"
+      status: "proved"
+    - source: "Unified two-tail + mod-4 core obstruction: for any prime solution with P ∪ Q = S ∪ {u, v}, 2 ∈ S, u, v ∉ S, u ≠ v, d = ∏ S, k = csum S + 2d, b1 = |{p ∈ S : p ≡ 1 (mod 4)}|, k ≡ 3 (mod 4) forces (d/k) = 1 and k ≡ 1 (mod 4) forces (b1 ≡ 0 -> (d/k) = -1, b1 ≡ 2 -> (d/k) = 1, b1 odd -> False)"
+      lean: "Erdos307.erdos307_twoTail_mod4_exclusion"
+      module: "Solution"
+      status: "proved"
+    - source: "Height-independent core exclusion: no prime solution has P ∪ Q = S ∪ {u, v} with 2 ∈ S, u, v ∉ S, u ≠ v, and |{p ∈ S : p ≡ 1 (mod 4)}| ≡ 3 (mod 4)"
+      lean: "Erdos307.erdos307_twoTail_b1_mod4_ne_three"
+      module: "Solution"
+      status: "proved"
+    - source: "Height-independent exclusion of the first 59 primes (up to 277) with any two additional primes u, v (3-line corollary of erdos307_twoTail_b1_mod4_ne_three; independent proof of Qiao's First59.lean without big-integer Jacobi arithmetic)"
+      lean: "Erdos307.erdos307_first59_twoTail_impossible"
+      module: "Solution"
+      status: "proved"
+    - source: "59-prime barrier matching upstream FormalConjectures/ErdosProblems/307.lean erdos_307.barrier verbatim: 59 ≤ #(P ∪ Q) ∧ 4·10^112 ≤ (∏ P)^2 (independently proves Bonfioli's barrier)"
+      lean: "Erdos307.erdos307_barrier_59"
+      module: "Solution"
+      status: "proved"
+    - source: "Non-vacuity witness: coprime solution {1, 5} and {2, 3} satisfies the rational reciprocal product identity"
+      lean: "Erdos307.witness_coprime_1_5"
+      module: "Erdos307.Witnesses"
+      status: "proved"
+    - source: "Non-vacuity witness: coprime solution {1, 41} and {2, 3, 7} satisfies the rational reciprocal product identity"
+      lean: "Erdos307.witness_coprime_1_41"
+      module: "Erdos307.Witnesses"
+      status: "proved"
+    - source: "Non-vacuity witness: Phillips' ratio-1/2 prime pair satisfies the reciprocal product identity with RHS 1/2"
+      lean: "Erdos307.witness_primes_half_eq"
+      module: "Erdos307.Witnesses"
+      status: "proved"
+    - source: "Hypothesis satisfiability witness for the four-odd-side theorem"
+      lean: "Erdos307.witness_four_odd_hypotheses"
+      module: "Erdos307.Witnesses"
+      status: "proved"
+    - source: "Hypothesis satisfiability witness for the two-tail core exclusion theorem"
+      lean: "Erdos307.witness_twoTail_core_hypotheses"
+      module: "Erdos307.Witnesses"
+      status: "proved"
+    - source: "Positive control witness for checkCovers"
+      lean: "Erdos307.witness_checkCovers_positive"
+      module: "Erdos307.Witnesses"
+      status: "proved"
+    - source: "Negative control witness for checkCovers"
+      lean: "Erdos307.witness_checkCovers_negative"
+      module: "Erdos307.Witnesses"
+      status: "proved"
+
+acknowledgements: "Mathlib community, Lean FRO, the Formal Conjectures authors, the maintainers of erdosproblems.com, erdosproblems.ai, and erdosproblemaday.com, and the authors of the prior work cited in README.md."

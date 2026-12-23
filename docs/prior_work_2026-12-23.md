@@ -1,0 +1,34 @@
+# Prior Work Record — Erdős Problem #307 (checked 2026-12-23)
+
+This record summarizes the dated prior-work check on Erdős Problem #307 conducted on 2026-12-23 across `erdosproblems.com`, `erdosproblems.ai`, `erdosproblemaday.com`, `google-deepmind/formal-conjectures` (including open PRs), `BoltonBailey/formal-conjectures-ai-review`, GitHub repositories and code search, the Palomar Registry, Zenodo, arXiv, and OEIS. Third-party descriptions are recorded factually without judging correctness.
+
+## Summary of Active External Work (as of 2026-12-23)
+
+| Source / Author | Key Results | Date | Link |
+|---|---|---|---|
+| **Problem statement** (Barbeau 1976; Ufnarovski–Åhlander 2003) | Open existence question: finite prime sets $P, Q$ with $1 = (\sum_{p \in P} 1/p)(\sum_{q \in Q} 1/q)$, equivalent to proper two-cycles $n'' = n$ of the arithmetic derivative | 1976 / 2003 | https://www.erdosproblems.com/307 |
+| **Formal Conjectures** (`307.lean`, commit `c92e9b90`, blob `2a3c049f`, SHA-256 `226b9308d37e2c12bcdf89e306aeb0ede3a3ef3b201d70afdb9bc9d419a0fabf`) | Upstream Lean 4 statement `Erdos307.erdos_307`, solved coprime variants, and Bonfioli's 59-prime (`erdos_307.barrier`) and 60-prime (`erdos_307.barrier_sixty`) barriers; open PR #7676 proposes adding the 61-prime barrier statement | 2025–2026 | https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/ErdosProblems/307.lean |
+| **Jurij Kovič** | Necessary conditions on two-cycles of the arithmetic derivative (*J. Integer Seq.* Vol. 15) | 2012-03-25 | https://cs.uwaterloo.ca/journals/JIS/VOL15/Kovic/kovic4.html |
+| **D. Phillips** (`duggiephresh/palomar-unit-fractions`, `PALOMAR-2026-11-26-000045`) | Solved the coprime variant $1 \notin P \cup Q$ ($|Q| = 5, |P| = 968$, Lean 4, Palomar registered) | 2026-11-26 | https://data.palomar-registry.org/entries/PALOMAR-2026-11-26-000045-v2.json |
+| **Yicheng Qiao** (`YichengQiao/erdos307-lean`, commit `658eb1e6`) | Pure-kernel Lean 4 `61 ≤ #(P ∪ Q)` (`erdos307_sixtyone`), `5 ≤ #P ∧ 5 ≤ #Q` at `#(P ∪ Q) = 61`, 3-prime side `≥ 208`, `First59.lean`, and two-tail character test `norm_character` (covering both $k \equiv 3 \pmod 4$ and $k \equiv 1 \pmod 4$) | 2026-12-02 | https://github.com/YichengQiao/erdos307-lean |
+| **D. Phillips** (`duggiephresh/erdos-307`, Zenodo `25167882`, `CLAIMS.md`) | C56 all-odd `|P ∪ Q| ≥ 1414` (Lean 4); C57 `max(P ∪ Q) ≥ 577` (C search + mod-4 law); C116 odd 4-prime side: refereed computer-assisted `|P ∪ Q| ≥ 142` (`|P| ≥ 138`) + `|P| ≠ 140`, plus uncertified conditional corollary `|P ∪ Q| ≥ 145` (non-Lean) | 2026-12-13 | https://zenodo.org/records/25167882 |
+| **Vico Bonfioli** (`ElVec1o/erdos307`, v1.78.4 commit `a46fe878`, Zenodo `25340481`; earlier Zenodo `24987901`) | `|P ∪ Q| ≥ 61`, `min(∏P, ∏Q) > 5.89e58`, 3-prime side `≥ 211` (non-Lean), 4-prime overall `≥ 66` (`Four.lean`), mod-4 congruence law (`prop:onemodfour`, `OneModFour.lean`), and sorry-free Lean 4 theorem `giant_b` in `lean/Erdos307/Giant.lean` giving `|P ∪ Q| ≥ 132` for an odd 4-prime side | 2026-12-17 | https://zenodo.org/records/25340481 |
+| **Zi Ye & Weiqi Tao** (`yeezy888/erdos307-lean`, v1.0.0 commit `ed54d9ad`, Zenodo `25437792`) | `max(P ∪ Q) ≥ 617` (external search + 120 terminal supports checked in Lean 4), `min(A,B) > 9.35e62`, `AB > 10^126`, 3-prime side `211` (Lean) / `213` (external), `k = 61` smaller side in `{15, 17..30}`, general 4-prime `four_force_68` (Lean), and counting bound $O_\varepsilon(X^{8/9+\varepsilon})$ | 2026-12-20 | https://zenodo.org/records/25437792 |
+| **Semih Sancar** (`SemihSancarLabs/erdos307-four-primes`, commit `fb3b8875`) | Working note (non-Lean) improving the even 4-prime side to `|P ∪ Q| ≥ 68`, citing Bonfioli's Lean 4 `132` for the odd 4-prime side | 2026-12-20 | https://github.com/SemihSancarLabs/erdos307-four-primes |
+| **David Rosa** (8 submissions on `erdosproblemaday.com`: `rp9vs2` [VERIFIED 2026-12-23], `h7wafj`, `dad5kd`, `v8srqs`, `ekmhug`, `rr378k`, `g7c9bc`, `rz8zvs`) & **DerFredy** (`h6ampq` [EXPOSITION 2026-12-23]) | Prose criteria and partial/unverified notes on counting bounds, descent, mod-8/reciprocity at-most-one-deletion, and conditional sieve bounds (`h6ampq` is a second-read exposition of `rp9vs2`); no overlap with odd 4-prime `145` or Lean 4 formalization | 2026-12-21 / 2026-12-23 | https://erdosproblemaday.com/problem/307 |
+
+Additional related records inspected on 2026-12-23:
+- `JA-Royce/erdos-problem-307` (Zenodo `24719474`, `24732790`, `24765711`, 2026-12-01..03): overlapping prime ranges and conditional least-prime bounds.
+- `SNAPKITTYWEST/erdos-307-lean4` (2026-11-18): finite barrier for primes $\le 11$.
+- `EuclidProofs/euclid-erdos-307` (2026-12-02), `lyssom/jsp-000307-lean` (2026-09-18).
+- OEIS `A396915` (composite squarefree $k$ with $k' + 2k$ a perfect square).
+- `erdosproblems.ai/problems/307`: status `open` ("Verifiable").
+
+## Relationship of This Repository to the 2026-12-23 Frontier
+
+1. **Four-prime odd side barrier (`erdos307_four_odd_side_ge_145`, `_symm`):** As of 2026-12-23, no earlier Lean 4 formalization exceeding `132` (Bonfioli v1.78.4 `giant_b`) or refereed proof exceeding `142` (Phillips C116) was found for the odd 4-prime side regime. Our pure-kernel Lean 4 theorem strictly improves Bonfioli's Lean 4 bound (`132 -> 145`) and Phillips C116's refereed bound (`142 -> 145`), unconditionally kernel-certifies Phillips' uncertified conditional corollary `145`, and adds the explicit product corollaries $\prod Q \ge 3 \cdot 10^{335}$, $\prod P \ge 4 \cdot 10^{335}$, and $\prod(P \cup Q) \ge 10^{671}$.
+2. **Global mod-4 law and two-tail core exclusion (`erdos307_mod4_law`, `twoTail_norm_character`, `erdos307_twoTail_mod4_exclusion`, `erdos307_twoTail_b1_mod4_ne_three`, `erdos307_first59_twoTail_impossible`):**
+   - `erdos307_mod4_law` independently proves the global mod-4 congruence law previously proved by Bonfioli (`OneModFour.lean`) and Phillips (C57).
+   - `twoTail_norm_character` is a self-contained Lean 4 port of Yicheng Qiao's `norm_character` (commit `658eb1e6`, which already covers both $k \equiv 3 \pmod 4$ and $k \equiv 1 \pmod 4$).
+   - `erdos307_twoTail_mod4_exclusion`, `erdos307_twoTail_b1_mod4_ne_three`, and `erdos307_first59_twoTail_impossible` combine those two ingredients to rule out every $b_1(S) \equiv 3 \pmod 4$ prime core $S \ni 2$ in 7 lines (and `first59Primes` in 3 lines without big-integer Jacobi arithmetic).
+3. **General barriers dropped because overtaken externally:** General cardinality `≥ 60`, `|P| ≠ 6` at `|P ∪ Q| = 61`, and `max ≥ 379` are superseded by Qiao (`61`) and Ye & Tao (`617`, `AB > 10^126`, smaller side in `{15, 17..30}`) and are intentionally omitted from this release. Only `erdos307_barrier_59` is retained for exact signature correspondence with upstream `FormalConjectures/ErdosProblems/307.lean` (`erdos_307.barrier`).
