@@ -1,10 +1,10 @@
 # Erdős Problem #307: Pure-Kernel Lean 4 Four-Prime Odd Side Barrier (`|P ∪ Q| ≥ 145`, `∏ ≥ 10^671`) and Two-Tail Mod-4 Exclusion
 
-**Status:** Verified partial results for an open problem (`v0.1.0`, 2026-12-23). **Erdős Problem #307 remains open** and is not settled here.
+**Status:** Verified partial results for an open problem (`v0.1.1`, 2026-12-23 — metadata- and documentation-only revision over `v0.1.0`; all `.lean` files, `comparator.json`, `lakefile.toml`, `lake-manifest.json`, and scripts are byte-identical to `v0.1.0`). **Erdős Problem #307 remains open** and is not settled here.
 
 - **Lean / Mathlib:** `v4.37.0` (Lean module system, `Challenge.lean` / `Solution.lean` / `comparator.json`)
 - **Proof integrity:** zero `sorry` in `Solution.lean` and every proof module (`Challenge.lean` contains only the 8 deliberate statement holes), zero `admit`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only
-- **Kernel & review checks:** `lake build` (0 warnings), `leanchecker` replay, out-of-band axiom audit (`scripts/lean_gate.py`), Palomar `comparator`, independent second kernels (`con-ron --verified`, `nanoda`), exact-arithmetic cross-check (`checks/verify_307.py`), plus independent cross-family proof-blind statement check (`MATCH / NON-VACUOUS`) and blind adversarial review (`NO OBJECTION FOUND`) on the frozen `v4.34.1` snapshot (see [Port & Verification Notes](#port-and-verification-notes))
+- **Kernel & review checks:** `lake build` (0 warnings), `leanchecker` replay, and out-of-band axiom audit (`scripts/lean_gate.py`) covering all 8 compared theorems and all 7 auxiliary witnesses in `Erdos307/Witnesses.lean`; Palomar `comparator` and independent second-kernel replay (`con-ron --verified`, plus `nanoda_bin` in local dry-run replay) covering strictly the export associated with the 8 compared theorems listed in `comparator.json`; exact-arithmetic cross-check (`checks/verify_307.py`); plus independent cross-family proof-blind statement check (`MATCH / NON-VACUOUS`) and blind adversarial review (`NO OBJECTION FOUND`) on the frozen `v4.34.1` snapshot (see [Port & Verification Notes](#port-and-verification-notes))
 
 ---
 
@@ -32,9 +32,9 @@ All eight compared theorems are stated in [`Challenge.lean`](Challenge.lean) (im
 
 If $(P, Q)$ is any prime solution of Erdős #307 where one side consists of four odd primes ($|P| = 4$ and $2 \notin P$, or symmetrically $|Q| = 4$ and $2 \notin Q$), then unconditionally:
 
-- $|P \cup Q| \ge 145$ and $|Q| \ge 141$ (resp. $|P| \ge 141$),
-- $\prod_{q \in Q} q \ge 3 \cdot 10^{335}$ and $\prod_{p \in P} p \ge 4 \cdot 10^{335}$ (resp. swapped),
-- $\prod_{r \in P \cup Q} r \ge 10^{671}$.
+- the union satisfies $|P \cup Q| \ge 145$ and $\prod_{r \in P \cup Q} r \ge 10^{671}$,
+- the side opposite the four odd primes has at least $141$ elements and product at least $3 \cdot 10^{335}$,
+- while the four-prime side has product at least $4 \cdot 10^{335}$.
 
 ```lean
 theorem erdos307_four_odd_side_ge_145 {P Q : Finset ℕ}
@@ -104,7 +104,7 @@ theorem erdos307_first59_twoTail_impossible {P Q : Finset ℕ} {u v : ℕ}
 ### 3. Upstream Barrier Reproduction & Non-Vacuity Witnesses
 
 - `erdos307_barrier_59` reproduces the exact signature of upstream `Erdos307.erdos_307.barrier` (`59 ≤ #(P ∪ Q) ∧ (4 * 10 ^ 112 : ℚ) ≤ (∏ p ∈ P, (p : ℚ)) ^ 2`, originally due to V. Bonfioli).
-- `Erdos307/Witnesses.lean` provides 7 kernel-checked non-vacuity and negative-control witnesses (`{1,5}/{2,3}`, `{1,41}/{2,3,7}`, Phillips' ratio-$1/2$ prime witness, hypothesis satisfiability witnesses for the 4-odd-side and two-tail settings, and positive/negative `checkCovers` witnesses).
+- `Erdos307/Witnesses.lean` provides 7 auxiliary control theorems checked by Lean, `leanchecker`, and `scripts/lean_gate.py` (outside `comparator.json`; none is a solution of the open prime reciprocal-product equation): two coprime controls allowing `1` (`{1,5}/{2,3}` and `{1,41}/{2,3,7}`), Phillips' ratio-$1/2$ disjoint prime pair (`RHS = 1/2`), an auxiliary local four-prime condition control (`witness_four_odd_hypotheses`: `P = {3, 5, 7, 11}` satisfies `(∀ p ∈ P, p.Prime) ∧ P.card = 4 ∧ 2 ∉ P`), an auxiliary local two-tail core condition control (`witness_twoTail_core_hypotheses`: `S = {2, 5, 13, 17}` satisfies `(∀ p ∈ S, p.Prime) ∧ 2 ∈ S ∧ (S.filter (· % 4 = 1)).card % 4 = 3`), and positive/negative `checkCovers` controls.
 
 ---
 
@@ -162,7 +162,8 @@ bash verify.sh
   3. Replacing the `FormalConjectures` package dependency with the vendored verbatim reference file `upstream/FormalConjectures-ErdosProblems-307.lean.txt` plus `scripts/check_statements.py` so `Challenge.lean` imports only `Mathlib`.
   4. Rewriting internal doc-comment references to match the public repository layout.
   No proof lines or tactic scripts changed between `v4.34.1` and `v4.37.0`.
-- The `v4.37.0` port itself was checked mechanically (`lake build`, `leanchecker`, `scripts/lean_gate.py`, Palomar `comparator`, `con-ron --verified`, and `nanoda`), not separately blind-reviewed.
+- The `v4.37.0` port itself was checked mechanically (`lake build` with 0 warnings, `leanchecker`, and `scripts/lean_gate.py` covering all 8 compared theorems and all 7 auxiliary witnesses; Palomar `comparator` and independent second-kernel replay via `con-ron --verified`, plus `nanoda_bin` in local dry-run replay, strictly on the export associated with the 8 compared theorems in `comparator.json`), not separately blind-reviewed.
+- **Metadata-only revision (`v0.1.1`):** Addresses the Palomar editorial review of `v0.1.0` (which passed mechanical verification and significance with zero math/Lean objections) by clarifying orientation-neutral wording for the four-prime side and opposite side, naming the exact local four-prime and core conditions of the auxiliary witnesses in `Erdos307/Witnesses.lean`, scoping independent second-kernel replay (`con-ron`/`nanoda`) strictly to the 8-theorem export, and setting Qiao's `norm_character` provenance relationship to `adapts` while keeping `First59.lean` as `independently-proves`. Every `.lean` file, `comparator.json`, `lakefile.toml`, `lake-manifest.json`, and script is byte-identical to `v0.1.0`.
 
 ---
 
@@ -174,7 +175,7 @@ To continue from this frontier (e.g., pushing the even 4-prime side from `68` to
 
 ## AI Involvement
 
-AI agents (Gemini and GLM 5.4 sessions, plus a proof-blind Grok statement-check session) assisted with proof construction, Lean 4 formalization, the `v4.37.0` module-system port, adversarial review, and repository packaging under the supervision of Nicolas Fernando Martini, who reviewed the scope, prior-work attribution, and release artifacts and approved publication. All mathematical claims rest strictly on Lean 4 kernel checking (`lean`, `leanchecker`, `con-ron`, and `nanoda`), not on the AI sessions.
+AI agents (Gemini and GLM 5.4 sessions, plus a proof-blind Grok statement-check session) assisted with proof construction, Lean 4 formalization, the `v4.37.0` module-system port, adversarial review, and repository packaging under the supervision of Nicolas Fernando Martini, who reviewed the scope, prior-work attribution, and release artifacts and approved publication. All mathematical claims rest strictly on Lean 4 kernel checking (`lean`, `leanchecker`, and for the 8 compared theorems' export, `con-ron --verified` and local `nanoda_bin` replay), not on the AI sessions.
 
 ## License
 

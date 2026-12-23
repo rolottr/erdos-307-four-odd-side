@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Erdős Problem #307: Pure-Kernel Lean 4 Four-Prime Odd Side Barrier (>= 145, prod >= 10^671) and Two-Tail Mod-4 Exclusion"
 type: software
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-23"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-307-four-odd-side"
@@ -16,11 +16,13 @@ abstract: >-
   equivalent to proper two-cycles n'' = n of the arithmetic derivative), which asks whether finite
   sets of primes P, Q satisfy 1 = (sum_{p in P} 1/p)(sum_{q in Q} 1/q). The full conjecture remains
   open and is not settled here. First, for any prime solution where one side has 4 odd primes
-  (|P| = 4, 2 not in P, or symmetrically for Q), we prove unconditionally in pure-kernel Lean 4
-  (Lean/Mathlib v4.37.0, module system, zero sorry, zero native_decide, standard axioms only) that
-  |P u Q| >= 145, |Q| >= 141, prod Q >= 3 * 10^335, prod P >= 4 * 10^335, and prod(P u Q) >= 10^671,
-  strictly improving Bonfioli v1.78.4's sorry-free Lean 4 theorem giant_b (132 -> 145) and Phillips
-  C116's refereed non-Lean bound (142 -> 145) while unconditionally kernel-certifying 145. Second,
+  (|P| = 4, 2 not in P, or symmetrically |Q| = 4, 2 not in Q), we prove unconditionally in
+  pure-kernel Lean 4 (Lean/Mathlib v4.37.0, module system, zero sorry, zero native_decide, standard
+  axioms only) that |P u Q| >= 145 and prod(P u Q) >= 10^671, the side opposite the four odd primes
+  has at least 141 elements and product at least 3 * 10^335, while the four-prime side has product
+  at least 4 * 10^335, strictly improving Bonfioli v1.78.4's sorry-free Lean 4 theorem giant_b
+  (132 -> 145) and Phillips C116's refereed non-Lean bound (142 -> 145) while unconditionally
+  kernel-certifying 145. Second,
   combining the global mod-4 law (credited to Bonfioli OneModFour.lean and Phillips C57) with a
   self-contained port of Yicheng Qiao's norm_character (commit 658eb1e6), we prove a unified
   two-tail mod-4 core exclusion and a height-independent exclusion of all b1 = 3 (mod 4) prime

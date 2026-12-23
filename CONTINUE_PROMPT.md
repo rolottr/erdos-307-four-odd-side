@@ -1,6 +1,6 @@
 # Continuation Prompt — Erdős Problem #307 (Pure-Kernel Lean 4 Frontier)
 
-Copy-paste everything below the horizontal rule into a fresh research session to continue from the 2026-12-23 verified pure-kernel Lean 4 frontier in `rolottr/erdos-307-four-odd-side` (`v0.1.0`).
+Copy-paste everything below the horizontal rule into a fresh research session to continue from the 2026-12-23 verified pure-kernel Lean 4 frontier in `rolottr/erdos-307-four-odd-side` (`v0.1.1`).
 
 ---
 
@@ -21,13 +21,13 @@ The full Erdős Problem #307 existence question remains **open**.
 
 ## What Is Already Proved & Kernel-Verified (Do Not Re-Prove)
 
-In `rolottr/erdos-307-four-odd-side` `v0.1.0` (Lean/Mathlib `v4.37.0`, Lean module system, **0 `sorry` in `Solution.lean` and all proof modules, 0 `admit`, 0 `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only**, verified with `lake build`, `leanchecker`, out-of-band axiom audit, Palomar `comparator`, `con-ron --verified`, and `nanoda`):
+In `rolottr/erdos-307-four-odd-side` `v0.1.1` (Lean/Mathlib `v4.37.0`, Lean module system, **0 `sorry` in `Solution.lean` and all proof modules, 0 `admit`, 0 `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only**, verified with `lake build`, `leanchecker`, out-of-band axiom audit, and on the 8 compared theorems' export, Palomar `comparator`, `con-ron --verified`, and local `nanoda_bin`):
 
 1. **Four-Prime Odd Side Barrier (`Erdos307.erdos307_four_odd_side_ge_145` & `_symm`, `Erdos307/FourOddSide.lean` + `Solution.lean`):**
    If $(P, Q)$ is any prime solution with $|P| = 4$ and $2 \notin P$ (symmetrically $|Q| = 4$, $2 \notin Q$), then unconditionally:
-   - $|P \cup Q| \ge 145$ and $|Q| \ge 141$,
-   - $\prod_{q \in Q} q \ge 3 \cdot 10^{335}$ and $\prod_{p \in P} p \ge 4 \cdot 10^{335}$,
-   - $\prod_{r \in P \cup Q} r \ge 10^{671}$.
+   - the union satisfies $|P \cup Q| \ge 145$ and $\prod_{r \in P \cup Q} r \ge 10^{671}$,
+   - the side opposite the four odd primes has at least $141$ elements and product at least $3 \cdot 10^{335}$,
+   - while the four-prime side has product at least $4 \cdot 10^{335}$.
    *Method:* Pure-kernel 3-level continued-fraction Diophantine cascade against the 138-prime reference set $R_{138}$ (first 138 primes avoiding $\{3, 5, 7, 71\}$, $\max = 821$, next $= 823$) after closing all non-$\{3, 5, 7\}$ triples via 5 exact reciprocal-mass inequalities.
    *Frontier status (2026-12-23):* Strictly improves Bonfioli v1.78.4's sorry-free Lean 4 theorem (`giant_b` in `lean/Erdos307/Giant.lean`, `132 -> 145`) and Phillips C116 refereed (`142 -> 145`, non-Lean), unconditionally kernel-certifies Phillips' uncertified conditional `145` in pure-kernel Lean 4, and exceeds Ye & Tao's general 4-prime Lean 4 theorem (`four_force_68`) by $+77$ primes in the odd 4-prime regime.
 
