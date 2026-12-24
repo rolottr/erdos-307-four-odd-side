@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Erdős Problem #307: Pure-Kernel Lean 4 Four-Prime Odd Side Barrier (>= 145, prod >= 10^671) and Two-Tail Mod-4 Exclusion"
+title: "Erdős Problem #307: Pure-Kernel Lean 4 Four-Prime Odd Side Barrier (>= 145, prod >= 10^671), Two-Tail Mod-4 Exclusion, and All-Odd Barriers for Odd Sides of at Most 3, 5, 7 Primes"
 type: software
-version: "0.1.1"
-date-released: "2026-12-23"
+version: "0.2.0"
+date-released: "2026-12-24"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-307-four-odd-side"
 authors:
@@ -27,9 +27,18 @@ abstract: >-
   self-contained port of Yicheng Qiao's norm_character (commit 658eb1e6), we prove a unified
   two-tail mod-4 core exclusion and a height-independent exclusion of all b1 = 3 (mod 4) prime
   cores (including the first 59 primes up to 277 in 3 lines without big-integer Jacobi arithmetic).
+  Third, for any prime solution where one side has odd cardinality at most 3, 5, or 7 and avoids
+  2, we prove that the solution uses only odd primes and that the two sides together use at least
+  5763, 1802, or 1437 primes (the other side at least 5760, 1797, or 1430), again in pure-kernel
+  Lean 4 with zero sorry and zero native_decide: the parity law behind it is prior work (Bonfioli)
+  and is re-proved independently, and the sector mass-barrier method (Bonfioli) is restricted to
+  sides avoiding 2, with the odd-prime prefix data up to 56827 kernel-checked (fifteen compared
+  theorems in total).
 keywords:
   - Erdős problems
   - Erdős #307
+  - partial results
+  - unit fraction products
   - arithmetic derivative
   - unit fractions
   - Lean 4

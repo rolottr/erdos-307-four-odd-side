@@ -9,7 +9,14 @@
     "Erdos307.erdos307_twoTail_mod4_exclusion",
     "Erdos307.erdos307_twoTail_b1_mod4_ne_three",
     "Erdos307.erdos307_first59_twoTail_impossible",
-    "Erdos307.erdos307_barrier_59"
+    "Erdos307.erdos307_barrier_59",
+    "Erdos307.erdos307_odd_side_forces_all_odd",
+    "Erdos307.erdos307_odd_side_le_three_ge_5763",
+    "Erdos307.erdos307_odd_side_le_five_ge_1802",
+    "Erdos307.erdos307_odd_side_le_seven_ge_1437",
+    "Erdos307.erdos307_odd_side_le_three_ge_5763_symm",
+    "Erdos307.erdos307_odd_side_le_five_ge_1802_symm",
+    "Erdos307.erdos307_odd_side_le_seven_ge_1437_symm"
   ],
   "permitted_axioms": [
     "propext",

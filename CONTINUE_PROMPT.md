@@ -1,6 +1,6 @@
 # Continuation Prompt — Erdős Problem #307 (Pure-Kernel Lean 4 Frontier)
 
-Copy-paste everything below the horizontal rule into a fresh research session to continue from the 2026-12-23 verified pure-kernel Lean 4 frontier in `rolottr/erdos-307-four-odd-side` (`v0.1.1`).
+Copy-paste everything below the horizontal rule into a fresh research session to continue from the verified pure-kernel Lean 4 frontier in `rolottr/erdos-307-four-odd-side` (`v0.1.1`, with the `v0.2.0` addendum of 2026-12-24 marked *Update 2026-12-24*).
 
 ---
 
@@ -41,7 +41,12 @@ In `rolottr/erdos-307-four-odd-side` `v0.1.1` (Lean/Mathlib `v4.37.0`, Lean modu
    - `erdos307_barrier_59`: exact signature match to upstream `Erdos307.erdos_307.barrier` (`59 ≤ #(P ∪ Q) ∧ (4 * 10 ^ 112 : ℚ) ≤ (∏ p ∈ P, (p : ℚ)) ^ 2`, originally due to Bonfioli).
    - Non-vacuity witnesses (`{1,5}/{2,3}`, `{1,41}/{2,3,7}`, Phillips' ratio-$1/2$ prime pair, plus positive/negative `checkCovers` controls).
 
+4. **All-Odd Barriers for Odd-Cardinality Sides of at Most 3, 5, 7 Primes (*Update 2026-12-24*, `v0.2.0`; `Erdos307/OddSides.lean` with `Erdos307/OddSides{Data,Lemmas,TablesR3,TablesR57}.lean`):**
+   If one side $P$ of a prime solution has **odd** cardinality at most 3, 5, or 7 and $2 \notin P$, then $2 \notin P \cup Q$ and $|P \cup Q| \ge 5763$, $1802$, or $1437$ (the other side has at least $5760$, $1797$, or $1430$ elements) — `erdos307_odd_side_forces_all_odd`, `erdos307_odd_side_le_{three,five,seven}_ge_{5763,1802,1437}`, and the `_symm` counterparts. These are pure mass bounds (Bonfioli's `prop:sectorbarrier` method restricted to sides avoiding 2; the parity law is re-proved independently) with kernel-checked odd-prime prefix data up to 56827; zero `sorry`, zero `native_decide`. The method gives nothing for odd sides of 9 or more primes or for sides containing 2.
+
 ## Current Live External Frontier (As of 2026-12-23 — Do NOT Duplicate)
+
+*Update 2026-12-24 (`v0.2.0` recheck, `docs/prior_work_2026-12-24.md`):* Bonfioli released `v1.78.5` (Zenodo `25582218`; `prop:wangtwo`: two-member side $\ge 1418$, `prop:threeplus`: three-prime member $\ge 211$, `prop:l61n173`, all computer-assisted; Lean `OddSector.lean` = parity law, `SectorBarrier.lean` = two-prime side barrier $\ge 69$); `EuclidProofs/euclid-erdos-307` formalises the parity law and a $\ge 9$ bound for 2-avoiding sides with reciprocal sum above 1 (Kovič 2012, Proposition 10); `v0.1.1` of this repository is registered at Palomar as `PALOMAR-2026-12-24-000117`. The problem remains open.
 
 - **General cardinality:** $|P \cup Q| \ge 61$ in pure-kernel Lean 4 — Yicheng Qiao (`YichengQiao/erdos307-lean`, commit `658eb1e6`, 2026-12-02); also Bonfioli (`ElVec1o/erdos307`, v1.78.4, Zenodo `25340481`).
 - **Largest prime & product bounds:** $\max(P \cup Q) \ge 617$ (external search + 120 terminal supports checked in Lean 4), $\min(\prod P, \prod Q) > 9.35 \cdot 10^{62}$, $\prod(P \cup Q) > 10^{126}$, $k = 61$ smaller side in $\{15, 17..30\}$, 3-prime side $\ge 211$ (Lean 4) / $213$ (external), upper bound $O_\varepsilon(X^{8/9+\varepsilon})$ on ordered solutions with $A, B \le X$ — Zi Ye & Weiqi Tao (`yeezy888/erdos307-lean`, v1.0.0, Zenodo `25437792`, 2026-12-20).
@@ -61,6 +66,7 @@ In `rolottr/erdos-307-four-odd-side` `v0.1.1` (Lean/Mathlib `v4.37.0`, Lean modu
    Sancar (`68`) and Ye–Tao (`four_force_68`) both stop at `68` for even 4-prime sides ($2 \in P$, $|P| = 4$). The 8 remaining $(p, r)$ pairs at $|P \cup Q| = 68$ (listed in Sancar's `table66.py`) are finite and tightly constrained by the parity law ($|Q|$ even), mod-4 law, and the 3-level CF cascade already engineered in `Erdos307/FourOddSide.lean`. Closing those 8 pairs in pure-kernel Lean 4 would raise the *unconditional* 4-prime side barrier from `68` to **`70`** (improving both Sancar and Ye–Tao).
 2. **5-Prime Odd Side Barrier (`|P| = 5, 2 ∉ P`) in Pure-Kernel Lean 4:**
    For 5 odd primes on one side, $\sum_{p \in P} 1/p \le 1/3 + 1/5 + 1/7 + 1/11 + 1/13 = 12673/15015 < 0.844023$, forcing $\sum_{q \in Q} 1/q > 15015/12673 \approx 1.18480$ (and $2 \in Q$ unless $|P \cup Q| \ge 1414$). Apply our exact `Erdos307/FourOddSide.lean` `cf_kill` + `Erdos307/PrimeBounds.lean` machinery to obtain a new pure-kernel Lean 4 barrier for 5-prime odd sides.
+   *Update 2026-12-24 (`v0.2.0`):* the all-odd case is now settled by mass: `erdos307_odd_side_le_five_ge_1802` proves $2 \notin Q$ and $|P \cup Q| \ge 1802$ for every 5-prime side avoiding 2. What remains open is a Diophantine (continued-fraction) refinement of that case.
 3. **Pure-Kernel Certification of `max(P ∪ Q) ≥ 617` (or `≥ 631`):**
    Ye–Tao's `max ≥ 617` relies on an unverified external C search (`Leaves613.lean` checks only the 120 terminal supports in Lean). Designing a compact pure-kernel branch-and-bound + GF(2) Legendre certificate checker in Lean 4 that verifies the full search tree (or pushes the search to `631`+) would close the gap between external C searches and pure-kernel Lean 4.
 4. **Close $k = 61$ Remaining Side Sizes (`15, 17..30`) or Push Global Cardinality to `62`:**

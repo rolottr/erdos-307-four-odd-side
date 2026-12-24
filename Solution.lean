@@ -3,11 +3,11 @@ module
 public import Erdos307
 
 /-!
-# Verified Solutions for Erdős Problem #307 (`FourOddSide` + `TwoTail`)
+# Verified Solutions for Erdős Problem #307 (`FourOddSide` + `TwoTail` + `OddSides`)
 
-Declares the eight public theorems compared against `Challenge.lean` via `comparator.json`,
-backed by the `*_thm` proofs in `Erdos307/FourOddSide.lean`, `Erdos307/TwoTail.lean`, and
-`Erdos307/Main.lean`. Zero `sorry`, zero `admit`, zero `native_decide`, standard axioms
+Declares the fifteen public theorems compared against `Challenge.lean` via `comparator.json`,
+backed by the `*_thm` proofs in `Erdos307/FourOddSide.lean`, `Erdos307/TwoTail.lean`,
+`Erdos307/Main.lean`, and `Erdos307/OddSides.lean`. Zero `sorry`, zero `admit`, zero `native_decide`, standard axioms
 `{propext, Classical.choice, Quot.sound}` only.
 -/
 
@@ -94,6 +94,61 @@ theorem erdos307_barrier_59 {P Q : Finset ℕ}
     (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) :
     59 ≤ #(P ∪ Q) ∧ (4 * 10 ^ 112 : ℚ) ≤ (∏ p ∈ P, (p : ℚ)) ^ 2 :=
   erdos307_barrier_59_thm hP hQ hQne heq
+
+/-- Proved from `erdos307_odd_side_forces_all_odd_thm` (`Erdos307/OddSides.lean`). -/
+theorem erdos307_odd_side_forces_all_odd {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hodd : Odd P.card) (h2notP : 2 ∉ P) : 2 ∉ P ∪ Q :=
+  erdos307_odd_side_forces_all_odd_thm hP hQ heq hodd h2notP
+
+/-- Proved from `erdos307_odd_side_le_three_ge_5763_thm` (`Erdos307/OddSides.lean`). -/
+theorem erdos307_odd_side_le_three_ge_5763 {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : P.card ≤ 3) (hodd : Odd P.card) (h2notP : 2 ∉ P) :
+    2 ∉ Q ∧ 5763 ≤ (P ∪ Q).card ∧ 5760 ≤ Q.card :=
+  erdos307_odd_side_le_three_ge_5763_thm hP hQ heq hle hodd h2notP
+
+/-- Proved from `erdos307_odd_side_le_five_ge_1802_thm` (`Erdos307/OddSides.lean`). -/
+theorem erdos307_odd_side_le_five_ge_1802 {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : P.card ≤ 5) (hodd : Odd P.card) (h2notP : 2 ∉ P) :
+    2 ∉ Q ∧ 1802 ≤ (P ∪ Q).card ∧ 1797 ≤ Q.card :=
+  erdos307_odd_side_le_five_ge_1802_thm hP hQ heq hle hodd h2notP
+
+/-- Proved from `erdos307_odd_side_le_seven_ge_1437_thm` (`Erdos307/OddSides.lean`). -/
+theorem erdos307_odd_side_le_seven_ge_1437 {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : P.card ≤ 7) (hodd : Odd P.card) (h2notP : 2 ∉ P) :
+    2 ∉ Q ∧ 1437 ≤ (P ∪ Q).card ∧ 1430 ≤ Q.card :=
+  erdos307_odd_side_le_seven_ge_1437_thm hP hQ heq hle hodd h2notP
+
+/-- Proved from `erdos307_odd_side_le_three_ge_5763_symm_thm` (`Erdos307/OddSides.lean`). -/
+theorem erdos307_odd_side_le_three_ge_5763_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : Q.card ≤ 3) (hodd : Odd Q.card) (h2notQ : 2 ∉ Q) :
+    2 ∉ P ∧ 5763 ≤ (P ∪ Q).card ∧ 5760 ≤ P.card :=
+  erdos307_odd_side_le_three_ge_5763_symm_thm hP hQ heq hle hodd h2notQ
+
+/-- Proved from `erdos307_odd_side_le_five_ge_1802_symm_thm` (`Erdos307/OddSides.lean`). -/
+theorem erdos307_odd_side_le_five_ge_1802_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : Q.card ≤ 5) (hodd : Odd Q.card) (h2notQ : 2 ∉ Q) :
+    2 ∉ P ∧ 1802 ≤ (P ∪ Q).card ∧ 1797 ≤ P.card :=
+  erdos307_odd_side_le_five_ge_1802_symm_thm hP hQ heq hle hodd h2notQ
+
+/-- Proved from `erdos307_odd_side_le_seven_ge_1437_symm_thm` (`Erdos307/OddSides.lean`). -/
+theorem erdos307_odd_side_le_seven_ge_1437_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : Q.card ≤ 7) (hodd : Odd Q.card) (h2notQ : 2 ∉ Q) :
+    2 ∉ P ∧ 1437 ≤ (P ∪ Q).card ∧ 1430 ≤ P.card :=
+  erdos307_odd_side_le_seven_ge_1437_symm_thm hP hQ heq hle hodd h2notQ
 
 end Erdos307
 

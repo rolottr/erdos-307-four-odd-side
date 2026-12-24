@@ -21,25 +21,25 @@ if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
   lake exe cache get || echo "(cache fetch unavailable; building from source)"
 fi
 
-echo "== 2. elaborating Challenge.lean (exactly 8 deliberate sorry warnings, nothing else)"
+echo "== 2. elaborating Challenge.lean (exactly 15 deliberate sorry warnings, nothing else)"
 rc=0
 lake env lean Challenge.lean > "$tmp/challenge.log" 2>&1 || rc=$?
 [ "$rc" -eq 0 ] || { cat "$tmp/challenge.log"; fail "Challenge.lean did not elaborate (exit $rc)"; }
 n_sorry="$(grep -cE 'declaration uses .sorry.' "$tmp/challenge.log" || true)"
-[ "$n_sorry" -eq 8 ] || { cat "$tmp/challenge.log"; fail "expected 8 sorry warnings in Challenge.lean, found $n_sorry"; }
+[ "$n_sorry" -eq 15 ] || { cat "$tmp/challenge.log"; fail "expected 15 sorry warnings in Challenge.lean, found $n_sorry"; }
 if diag "$tmp/challenge.log" | nodiag | grep -q .; then
   diag "$tmp/challenge.log" | nodiag; fail "unexpected diagnostics in Challenge.lean"
 fi
-echo "PASS: Challenge.lean elaborates with exactly the 8 statement holes"
+echo "PASS: Challenge.lean elaborates with exactly the 15 statement holes"
 
 echo "== 3. building the proof modules and Solution.lean (zero warnings allowed)"
-for mod in Erdos307.Basic Erdos307.PrimeBounds Erdos307.FourOddSide Erdos307.TwoTail Erdos307.Main Erdos307.Witnesses Erdos307 Solution; do
+for mod in Erdos307.Basic Erdos307.PrimeBounds Erdos307.FourOddSide Erdos307.TwoTail Erdos307.Main Erdos307.Witnesses Erdos307.OddSidesLemmas Erdos307.OddSidesData Erdos307.OddSidesTablesR3 Erdos307.OddSidesTablesR57 Erdos307.OddSides Erdos307 Solution; do
   rc=0
   LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build "$mod" > "$tmp/build_$mod.log" 2>&1 || rc=$?
   [ "$rc" -eq 0 ] || { cat "$tmp/build_$mod.log"; fail "lake build $mod (exit $rc)"; }
   if diag "$tmp/build_$mod.log" | grep -q .; then cat "$tmp/build_$mod.log"; fail "diagnostics in lake build $mod"; fi
 done
-echo "PASS: 8 modules build with zero warnings"
+echo "PASS: 13 modules build with zero warnings"
 
 echo "== 4. Lean 4 gate (source scan, build, pinned packages, leanchecker kernel replay, out-of-band axiom audit)"
 python3 -B scripts/lean_gate.py \
@@ -55,21 +55,42 @@ python3 -B scripts/lean_gate.py \
   --theorem "Erdos307.erdos307_twoTail_b1_mod4_ne_three" \
   --theorem "Erdos307.erdos307_first59_twoTail_impossible" \
   --theorem "Erdos307.erdos307_barrier_59" \
+  --theorem "Erdos307.erdos307_odd_side_forces_all_odd" \
+    --theorem "Erdos307.erdos307_odd_side_le_three_ge_5763" \
+    --theorem "Erdos307.erdos307_odd_side_le_five_ge_1802" \
+    --theorem "Erdos307.erdos307_odd_side_le_seven_ge_1437" \
+    --theorem "Erdos307.erdos307_odd_side_le_three_ge_5763_symm" \
+    --theorem "Erdos307.erdos307_odd_side_le_five_ge_1802_symm" \
+    --theorem "Erdos307.erdos307_odd_side_le_seven_ge_1437_symm" \
   --theorem "Erdos307.witness_coprime_1_5" \
   --theorem "Erdos307.witness_coprime_1_41" \
   --theorem "Erdos307.witness_primes_half_eq" \
   --theorem "Erdos307.witness_four_odd_hypotheses" \
   --theorem "Erdos307.witness_twoTail_core_hypotheses" \
   --theorem "Erdos307.witness_checkCovers_positive" \
-  --theorem "Erdos307.witness_checkCovers_negative"
+  --theorem "Erdos307.witness_checkCovers_negative" \
+  --theorem "Erdos307.OddSides.witness_cover_K5_positive" \
+  --theorem "Erdos307.OddSides.witness_cover_K5_negative" \
+  --theorem "Erdos307.OddSides.witness_add_one_div_strict" \
+  --theorem "Erdos307.OddSides.witness_odd_side_hypotheses" \
+  --theorem "Erdos307.OddSides.witness_K_prefixes" \
+  --theorem "Erdos307.OddSides.witness_isPrimeBy_controls" \
+  --theorem "Erdos307.OddSides.witness_isPrimeBy_limit" \
+  --theorem "Erdos307.OddSides.witness_cover_K5_negative_factor"
 
-echo "== 5. independent exact-arithmetic Python verifier and self-test"
+echo "== 5. independent exact-arithmetic Python verifiers and self-tests"
 python3 -O checks/verify_307.py
 python3 -O checks/verify_307.py --self-test
 rc=0
 python3 -O checks/verify_307.py --planted-fail > /dev/null 2>&1 || rc=$?
 [ "$rc" -eq 10 ] || fail "verify_307.py --planted-fail expected exit 10, got $rc"
 echo "PASS: verify_307.py main, --self-test, and --planted-fail (exit 10)"
+python3 -O checks/verify_odd_sides.py
+python3 -O checks/verify_odd_sides.py --self-test
+rc=0
+python3 -O checks/verify_odd_sides.py --plant N_MINUS_ONE > /dev/null 2>&1 || rc=$?
+[ "$rc" -eq 10 ] || fail "verify_odd_sides.py --plant N_MINUS_ONE expected exit 10, got $rc"
+echo "PASS: verify_odd_sides.py main, --self-test, and --plant N_MINUS_ONE (exit 10)"
 
 echo "== 6. SHA256SUMS integrity check"
 if command -v sha256sum >/dev/null 2>&1; then

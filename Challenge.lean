@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Challenge Statements for Erdős Problem #307 (`FourOddSide` + `TwoTail`)
+# Challenge Statements for Erdős Problem #307 (`FourOddSide` + `TwoTail` + `OddSides`)
 
 High-trust challenge file importing only `Mathlib`. Every theorem below is stated against the
 exact equation of `FormalConjectures/ErdosProblems/307.lean`
@@ -11,7 +11,7 @@ exact equation of `FormalConjectures/ErdosProblems/307.lean`
 `1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)`.
 
 The full Erdős Problem #307 existence question remains open and is not claimed here.
-The eight `sorry` terms below are the deliberate statement holes verified against `Solution.lean`.
+The fifteen `sorry` terms below are the deliberate statement holes verified against `Solution.lean`.
 -/
 
 @[expose] public section
@@ -113,6 +113,68 @@ theorem erdos307_barrier_59 {P Q : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime) (hQne : Q.Nonempty)
     (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) :
     59 ≤ #(P ∪ Q) ∧ (4 * 10 ^ 112 : ℚ) ≤ (∏ p ∈ P, (p : ℚ)) ^ 2 := by
+  sorry
+
+/-- Parity law for odd sides: if `P` has odd cardinality and `2 ∉ P`, then `2 ∉ P ∪ Q` (the solution
+is all-odd). -/
+theorem erdos307_odd_side_forces_all_odd {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hodd : Odd P.card) (h2notP : 2 ∉ P) : 2 ∉ P ∪ Q := by
+  sorry
+
+/-- All-odd barrier for an odd-cardinality side (`Odd P.card`, `2 ∉ P`, so a side of odd primes) of at
+    most three primes (`P.card ≤ 3`); `N_3 = 5763`. -/
+theorem erdos307_odd_side_le_three_ge_5763 {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : P.card ≤ 3) (hodd : Odd P.card) (h2notP : 2 ∉ P) :
+    2 ∉ Q ∧ 5763 ≤ (P ∪ Q).card ∧ 5760 ≤ Q.card := by
+  sorry
+
+/-- All-odd barrier for an odd-cardinality side (`Odd P.card`, `2 ∉ P`, so a side of odd primes) of at
+    most five primes (`P.card ≤ 5`); `N_5 = 1802`. -/
+theorem erdos307_odd_side_le_five_ge_1802 {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : P.card ≤ 5) (hodd : Odd P.card) (h2notP : 2 ∉ P) :
+    2 ∉ Q ∧ 1802 ≤ (P ∪ Q).card ∧ 1797 ≤ Q.card := by
+  sorry
+
+/-- All-odd barrier for an odd-cardinality side (`Odd P.card`, `2 ∉ P`, so a side of odd primes) of at
+    most seven primes (`P.card ≤ 7`); `N_7 = 1437`. -/
+theorem erdos307_odd_side_le_seven_ge_1437 {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : P.card ≤ 7) (hodd : Odd P.card) (h2notP : 2 ∉ P) :
+    2 ∉ Q ∧ 1437 ≤ (P ∪ Q).card ∧ 1430 ≤ Q.card := by
+  sorry
+
+/-- Symmetric version of `erdos307_odd_side_le_three_ge_5763`: the odd-cardinality side (`Odd Q.card`,
+    `2 ∉ Q`) of at most three primes (`Q.card ≤ 3`) is `Q`. -/
+theorem erdos307_odd_side_le_three_ge_5763_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : Q.card ≤ 3) (hodd : Odd Q.card) (h2notQ : 2 ∉ Q) :
+    2 ∉ P ∧ 5763 ≤ (P ∪ Q).card ∧ 5760 ≤ P.card := by
+  sorry
+
+/-- Symmetric version of `erdos307_odd_side_le_five_ge_1802`: the odd-cardinality side (`Odd Q.card`,
+    `2 ∉ Q`) of at most five primes (`Q.card ≤ 5`) is `Q`. -/
+theorem erdos307_odd_side_le_five_ge_1802_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : Q.card ≤ 5) (hodd : Odd Q.card) (h2notQ : 2 ∉ Q) :
+    2 ∉ P ∧ 1802 ≤ (P ∪ Q).card ∧ 1797 ≤ P.card := by
+  sorry
+
+/-- Symmetric version of `erdos307_odd_side_le_seven_ge_1437`: the odd-cardinality side (`Odd Q.card`,
+    `2 ∉ Q`) of at most seven primes (`Q.card ≤ 7`) is `Q`. -/
+theorem erdos307_odd_side_le_seven_ge_1437_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : Q.card ≤ 7) (hodd : Odd Q.card) (h2notQ : 2 ∉ Q) :
+    2 ∉ P ∧ 1437 ≤ (P ∪ Q).card ∧ 1430 ≤ P.card := by
   sorry
 
 end Erdos307

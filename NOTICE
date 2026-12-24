@@ -1,4 +1,5 @@
-Erdős Problem #307 (Four-Prime Odd Side >= 145 and Two-Tail Mod-4 Exclusion) — Lean 4 Proofs
+Erdős Problem #307 (Four-Prime Odd Side >= 145, Two-Tail Mod-4 Exclusion, and All-Odd Barriers for
+Odd Sides of at Most 3, 5, 7 Primes) — Lean 4 Proofs
 Copyright 2026 Nicolas Fernando Martini
 
 This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
@@ -21,13 +22,23 @@ A verbatim copy of that file is stored as upstream/FormalConjectures-ErdosProble
 it is not imported and not compiled, and its SHA-256 digest is verified by scripts/check_statements.py.
 
 Prior formalizations credited (not imported and not copied as dependencies):
-- Vico Bonfioli, ElVec1o/erdos307 (v1.78.4, commit a46fe878, Zenodo 25340481): `erdos_307.barrier`,
-  `OneModFour.lean` (global mod-4 law), and `giant_b` in `lean/Erdos307/Giant.lean` (sorry-free Lean 4
-  odd 4-prime bound >= 132).
+- Vico Bonfioli, ElVec1o/erdos307 (v1.78.5, commit eb828892, Zenodo 25582218; v1.78.4: commit a46fe878,
+  Zenodo 25340481): `erdos_307.barrier`, `OneModFour.lean` (global mod-4 law), `giant_b` in
+  `lean/Erdos307/Giant.lean` (sorry-free Lean 4 odd 4-prime bound >= 132), `OddSector.lean` (parity of the
+  cofactor sum of an odd squarefree number) and `SectorBarrier.lean` (two-prime side barrier >= 69), the
+  methods behind the v0.2.0 odd-side barriers of this repository, and the release-note results
+  `prop:wangtwo` (two-member side >= 1418, after H. Wang's unpublished note of 2026-12-13) and
+  `prop:threeplus` (three-prime member >= 211).
+- EuclidProofs, EuclidProofs/euclid-erdos-307 (commit 15921c36, MIT): parity and mod-4 obstructions
+  (`two_mem_P_obstruction`, `both_odd_obstruction`) and the 59-prime cutoff in zero-Mathlib Lean 4; the
+  parity law `erdos307_odd_side_forces_all_odd` of this repository is an independent proof.
+- Jurij Kovič, The Arithmetic Derivative and Antiderivative (J. Integer Seq. 15, 2012, Art. 12.3.8):
+  necessary conditions on two-cycles of the arithmetic derivative (Proposition 10).
 - Yicheng Qiao, YichengQiao/erdos307-lean (commit 658eb1e6): `erdos307_sixtyone` (|P ∪ Q| >= 61)
   and `norm_character` (both mod-4 classes, ported self-containedly here as `twoTail_norm_character`).
-- D. Phillips, duggiephresh/erdos-307 (Zenodo 25167882): C57 (mod-4 law) and C116 (refereed odd
-  4-prime bound >= 142 and uncertified conditional corollary >= 145).
+- D. Phillips, duggiephresh/erdos-307 (Zenodo 25167882): C56 (all-odd |P ∪ Q| >= 1414 in Lean 4),
+  C57 (mod-4 law) and C116 (refereed odd 4-prime bound >= 142 and uncertified conditional
+  corollary >= 145).
 - Zi Ye & Weiqi Tao, yeezy888/erdos307-lean (v1.0.0, commit ed54d9ad, Zenodo 25437792): general
   frontier (max >= 617, min prod > 9.35e62, AB > 10^126, general 4-prime `four_force_68`).
 - Semih Sancar, SemihSancarLabs/erdos307-four-primes (commit fb3b8875): even 4-prime bound >= 68.

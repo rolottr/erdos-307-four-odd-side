@@ -70,8 +70,8 @@ def main():
     with open(os.path.join(ROOT, "comparator.json"), "r", encoding="utf-8") as fh:
         comp = json.load(fh)
     names = comp.get("theorem_names", [])
-    if len(names) != 8:
-        fail(f"expected 8 theorems in comparator.json, found {len(names)}")
+    if len(names) != 15:
+        fail(f"expected 15 theorems in comparator.json, found {len(names)}")
     for full in names:
         short = full.split(".")[-1]
         c_sig = extract_theorem_sig(challenge, short)
@@ -83,15 +83,18 @@ def main():
     eq_str = "1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)"
     if eq_str not in upstream:
         fail("upstream file missing expected reciprocal-product equation")
-    if challenge.count(eq_str) < 7:
-        fail(f"Challenge.lean expected >= 7 occurrences of upstream equation, got {challenge.count(eq_str)}")
+    # 14 of the 15 compared theorems are stated with the exact upstream equation (all but twoTail_norm_character)
+    eq_names = [full for full in names if eq_str in extract_theorem_sig(challenge, full.split(".")[-1])]
+    if len(eq_names) != 14 or challenge.count(eq_str) < 14:
+        fail(f"expected 14 compared theorems stated with the upstream equation, found {len(eq_names)} "
+             f"(Challenge.lean contains the equation {challenge.count(eq_str)} times)")
 
     up_bar = extract_theorem_sig(upstream, "erdos_307.barrier")
     ch_bar = extract_theorem_sig(challenge, "erdos307_barrier_59")
     if up_bar != ch_bar:
         fail(f"erdos307_barrier_59 differs from upstream erdos_307.barrier:\n  upstream:  {up_bar}\n  Challenge: {ch_bar}")
 
-    print(f"PASS: upstream SHA-256 verified ({up_sha}, {len(up_bytes)} bytes), 3 definitions identical, 8 compared theorem signatures match Challenge/Solution and upstream erdos_307.barrier.")
+    print(f"PASS: upstream SHA-256 verified ({up_sha}, {len(up_bytes)} bytes), 3 definitions identical, 15 compared theorem signatures match Challenge/Solution and upstream erdos_307.barrier.")
 
 
 if __name__ == "__main__":
