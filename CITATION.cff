@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Erdős Problem #307: Pure-Kernel Lean 4 Four-Prime Odd Side Barrier (>= 145, prod >= 10^671), Two-Tail Mod-4 Exclusion, and All-Odd Barriers for Odd Sides of at Most 3, 5, 7 Primes"
+title: "Erdős Problem #307: Pure-Kernel Lean 4 Four-Prime Odd Side Barrier (>= 145, prod >= 10^671), Two-Tail Mod-4 Exclusion, All-Odd Barriers for Odd Sides of at Most 3, 5, 7 Primes, and the Uniform All-Odd Theorem (Smaller Side >= 11 Primes)"
 type: software
-version: "0.2.0"
+version: "0.3.0"
 date-released: "2026-12-24"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-307-four-odd-side"
@@ -12,7 +12,7 @@ authors:
     email: "nmartini.dev@gmail.com"
     alias: "rolottr"
 abstract: >-
-  Pure-kernel Lean 4 formalization of two partial results on Erdős Problem #307 (Barbeau 1976;
+  Pure-kernel Lean 4 formalization of four groups of partial results on Erdős Problem #307 (Barbeau 1976;
   equivalent to proper two-cycles n'' = n of the arithmetic derivative), which asks whether finite
   sets of primes P, Q satisfy 1 = (sum_{p in P} 1/p)(sum_{q in Q} 1/q). The full conjecture remains
   open and is not settled here. First, for any prime solution where one side has 4 odd primes
@@ -32,8 +32,14 @@ abstract: >-
   5763, 1802, or 1437 primes (the other side at least 5760, 1797, or 1430), again in pure-kernel
   Lean 4 with zero sorry and zero native_decide: the parity law behind it is prior work (Bonfioli)
   and is re-proved independently, and the sector mass-barrier method (Bonfioli) is restricted to
-  sides avoiding 2, with the odd-prime prefix data up to 56827 kernel-checked (fifteen compared
-  theorems in total).
+  sides avoiding 2, with the odd-prime prefix data up to 56827 kernel-checked. Fourth, for every
+  odd cardinality k of a side avoiding 2, the solution is all-odd, uses at least 1412 primes, and
+  the side with the smaller product has at least 11 prime factors (Kovič 2012, Proposition 17: at
+  least nine); a nine-prime side avoiding 2 is always the larger side. This follows by feeding the
+  pure-mass floor 1412 into the cofactor-sum identity: a 9-prime side of reciprocal sum above 1
+  has all primes at most 957, so its cofactor sum is at most 9 * 957^8 < 3^1403 (twenty-two compared
+  theorems in total; the v0.3.0 extension passed two independent
+  agent reviews on 2026-12-25 with no mathematical or kernel objection).
 keywords:
   - Erdős problems
   - Erdős #307

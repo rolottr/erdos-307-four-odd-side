@@ -11,10 +11,12 @@ public import Erdos307.OddSidesData
 public import Erdos307.OddSidesTablesR3
 public import Erdos307.OddSidesTablesR57
 public import Erdos307.OddSides
+public import Erdos307.AllOddUniformTables
+public import Erdos307.AllOddUniform
 
 /-!
 # Erdős Problem #307 — Root Module (`Erdos307`)
 
 Re-exports all proof modules of the narrowed pure-kernel Lean 4 formalization for
-Erdős Problem #307 (`FourOddSide`, `TwoTail`, `Main`, `Witnesses`, and `OddSides`).
+Erdős Problem #307 (`FourOddSide`, `TwoTail`, `Main`, `Witnesses`, `OddSides`, and `AllOddUniform`).
 -/

@@ -3,11 +3,11 @@ module
 public import Erdos307
 
 /-!
-# Verified Solutions for Erdős Problem #307 (`FourOddSide` + `TwoTail` + `OddSides`)
+# Verified Solutions for Erdős Problem #307 (`FourOddSide` + `TwoTail` + `OddSides` + `AllOddUniform`)
 
-Declares the fifteen public theorems compared against `Challenge.lean` via `comparator.json`,
+Declares the twenty-two public theorems compared against `Challenge.lean` via `comparator.json`,
 backed by the `*_thm` proofs in `Erdos307/FourOddSide.lean`, `Erdos307/TwoTail.lean`,
-`Erdos307/Main.lean`, and `Erdos307/OddSides.lean`. Zero `sorry`, zero `admit`, zero `native_decide`, standard axioms
+`Erdos307/Main.lean`, `Erdos307/OddSides.lean`, and `Erdos307/AllOddUniform.lean`. Zero `sorry`, zero `admit`, zero `native_decide`, standard axioms
 `{propext, Classical.choice, Quot.sound}` only.
 -/
 
@@ -149,6 +149,61 @@ theorem erdos307_odd_side_le_seven_ge_1437_symm {P Q : Finset ℕ}
     (hle : Q.card ≤ 7) (hodd : Odd Q.card) (h2notQ : 2 ∉ Q) :
     2 ∉ P ∧ 1437 ≤ (P ∪ Q).card ∧ 1430 ≤ P.card :=
   erdos307_odd_side_le_seven_ge_1437_symm_thm hP hQ heq hle hodd h2notQ
+
+/-- Proved from `erdos307_all_odd_cards_and_floor_thm` (`Erdos307/AllOddUniform.lean`). -/
+theorem erdos307_all_odd_cards_and_floor {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2 : 2 ∉ P ∪ Q) :
+    Odd P.card ∧ Odd Q.card ∧ 1412 ≤ (P ∪ Q).card :=
+  erdos307_all_odd_cards_and_floor_thm hP hQ heq h2
+
+/-- Proved from `erdos307_all_odd_smaller_side_ge_11_thm` (`Erdos307/AllOddUniform.lean`). -/
+theorem erdos307_all_odd_smaller_side_ge_11 {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2 : 2 ∉ P ∪ Q) :
+    (∏ p ∈ P, p < ∏ q ∈ Q, q → 11 ≤ P.card) ∧ (∏ q ∈ Q, q < ∏ p ∈ P, p → 11 ≤ Q.card) :=
+  erdos307_all_odd_smaller_side_ge_11_thm hP hQ heq h2
+
+/-- Proved from `erdos307_all_odd_smaller_side_thm` (`Erdos307/AllOddUniform.lean`). -/
+theorem erdos307_all_odd_smaller_side {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2 : 2 ∉ P ∪ Q) (hlt : ∏ p ∈ P, p < ∏ q ∈ Q, q) :
+    Odd P.card ∧ 11 ≤ P.card ∧ 1412 ≤ (P ∪ Q).card ∧ 1412 - P.card ≤ Q.card ∧
+      3 ^ (1412 - P.card) ≤ ∏ q ∈ Q, q :=
+  erdos307_all_odd_smaller_side_thm hP hQ heq h2 hlt
+
+/-- Proved from `erdos307_all_odd_smaller_side_symm_thm` (`Erdos307/AllOddUniform.lean`). -/
+theorem erdos307_all_odd_smaller_side_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2 : 2 ∉ P ∪ Q) (hlt : ∏ q ∈ Q, q < ∏ p ∈ P, p) :
+    Odd Q.card ∧ 11 ≤ Q.card ∧ 1412 ≤ (P ∪ Q).card ∧ 1412 - Q.card ≤ P.card ∧
+      3 ^ (1412 - Q.card) ≤ ∏ p ∈ P, p :=
+  erdos307_all_odd_smaller_side_symm_thm hP hQ heq h2 hlt
+
+/-- Proved from `erdos307_odd_side_nine_thm` (`Erdos307/AllOddUniform.lean`). -/
+theorem erdos307_odd_side_nine {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h9 : P.card = 9) (h2notP : 2 ∉ P) :
+    2 ∉ Q ∧ ∏ q ∈ Q, q < ∏ p ∈ P, p ∧ 1403 ≤ Q.card :=
+  erdos307_odd_side_nine_thm hP hQ heq h9 h2notP
+
+/-- Proved from `erdos307_odd_side_uniform_thm` (`Erdos307/AllOddUniform.lean`). -/
+theorem erdos307_odd_side_uniform {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (hodd : Odd P.card) (h2notP : 2 ∉ P) :
+    2 ∉ Q ∧ Odd Q.card ∧ 1412 ≤ (P ∪ Q).card ∧
+      (∏ p ∈ P, p < ∏ q ∈ Q, q → 11 ≤ P.card ∧ 1412 - P.card ≤ Q.card) ∧
+      (∏ q ∈ Q, q < ∏ p ∈ P, p → 11 ≤ Q.card ∧ 1412 - Q.card ≤ P.card) :=
+  erdos307_odd_side_uniform_thm hP hQ heq hodd h2notP
+
+/-- Proved from `erdos307_odd_side_uniform_symm_thm` (`Erdos307/AllOddUniform.lean`). -/
+theorem erdos307_odd_side_uniform_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (hodd : Odd Q.card) (h2notQ : 2 ∉ Q) :
+    2 ∉ P ∧ Odd P.card ∧ 1412 ≤ (P ∪ Q).card ∧
+      (∏ p ∈ P, p < ∏ q ∈ Q, q → 11 ≤ P.card ∧ 1412 - P.card ≤ Q.card) ∧
+      (∏ q ∈ Q, q < ∏ p ∈ P, p → 11 ≤ Q.card ∧ 1412 - Q.card ≤ P.card) :=
+  erdos307_odd_side_uniform_symm_thm hP hQ heq hodd h2notQ
 
 end Erdos307
 

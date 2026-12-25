@@ -1,0 +1,19 @@
+{
+ "BOUND": 957,
+ "D_digits": 5037,
+ "K_REMAIN": 8,
+ "N_digits": 5037,
+ "PREFIX": 1411,
+ "Q_MIN": 1403,
+ "S_odd_1411": 1.9999358664255926,
+ "S_odd_1412": 2.000020691262305,
+ "cofactor_bound": 6331957797892470150794409,
+ "last_prime_of_prefix": 11783,
+ "len_CK8": 11,
+ "len_CR1411": 5891,
+ "mkD8": 111546435,
+ "mkN8": 111429982,
+ "next_odd_prime": 11789,
+ "scan_numbers": 5891,
+ "three_pow_digits": 670
+}

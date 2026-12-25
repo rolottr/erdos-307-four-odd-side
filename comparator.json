@@ -16,7 +16,14 @@
     "Erdos307.erdos307_odd_side_le_seven_ge_1437",
     "Erdos307.erdos307_odd_side_le_three_ge_5763_symm",
     "Erdos307.erdos307_odd_side_le_five_ge_1802_symm",
-    "Erdos307.erdos307_odd_side_le_seven_ge_1437_symm"
+    "Erdos307.erdos307_odd_side_le_seven_ge_1437_symm",
+    "Erdos307.erdos307_all_odd_cards_and_floor",
+    "Erdos307.erdos307_all_odd_smaller_side_ge_11",
+    "Erdos307.erdos307_all_odd_smaller_side",
+    "Erdos307.erdos307_all_odd_smaller_side_symm",
+    "Erdos307.erdos307_odd_side_nine",
+    "Erdos307.erdos307_odd_side_uniform",
+    "Erdos307.erdos307_odd_side_uniform_symm"
   ],
   "permitted_axioms": [
     "propext",

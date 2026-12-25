@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Challenge Statements for Erdős Problem #307 (`FourOddSide` + `TwoTail` + `OddSides`)
+# Challenge Statements for Erdős Problem #307 (`FourOddSide` + `TwoTail` + `OddSides` + `AllOddUniform`)
 
 High-trust challenge file importing only `Mathlib`. Every theorem below is stated against the
 exact equation of `FormalConjectures/ErdosProblems/307.lean`
@@ -11,7 +11,7 @@ exact equation of `FormalConjectures/ErdosProblems/307.lean`
 `1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)`.
 
 The full Erdős Problem #307 existence question remains open and is not claimed here.
-The fifteen `sorry` terms below are the deliberate statement holes verified against `Solution.lean`.
+The twenty-two `sorry` terms below are the deliberate statement holes verified against `Solution.lean`.
 -/
 
 @[expose] public section
@@ -175,6 +175,71 @@ theorem erdos307_odd_side_le_seven_ge_1437_symm {P Q : Finset ℕ}
     (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
     (hle : Q.card ≤ 7) (hodd : Odd Q.card) (h2notQ : 2 ∉ Q) :
     2 ∉ P ∧ 1437 ≤ (P ∪ Q).card ∧ 1430 ≤ P.card := by
+  sorry
+
+/-- All-odd solutions (`2 ∉ P ∪ Q`): both sides have odd cardinality and the union has at least `1412`
+    primes (pure mass: `s + 1/s ≥ 2` and the first 1411 odd primes have reciprocal mass `< 2`). -/
+theorem erdos307_all_odd_cards_and_floor {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2 : 2 ∉ P ∪ Q) :
+    Odd P.card ∧ Odd Q.card ∧ 1412 ≤ (P ∪ Q).card := by
+  sorry
+
+/-- **The smaller-number side of an all-odd solution has at least eleven prime factors**
+    (Kovič 2012, Proposition 17: at least nine). -/
+theorem erdos307_all_odd_smaller_side_ge_11 {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2 : 2 ∉ P ∪ Q) :
+    (∏ p ∈ P, p < ∏ q ∈ Q, q → 11 ≤ P.card) ∧ (∏ q ∈ Q, q < ∏ p ∈ P, p → 11 ≤ Q.card) := by
+  sorry
+
+/-- Uniform all-odd theorem for the smaller-number side `P` (`∏ P < ∏ Q`): `P` has odd cardinality
+    `≥ 11`, `|P ∪ Q| ≥ 1412`, `1412 - |P| ≤ |Q|` and `3 ^ (1412 - |P|) ≤ ∏ Q`. -/
+theorem erdos307_all_odd_smaller_side {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (h2 : 2 ∉ P ∪ Q) (hlt : ∏ p ∈ P, p < ∏ q ∈ Q, q) :
+    Odd P.card ∧ 11 ≤ P.card ∧ 1412 ≤ (P ∪ Q).card ∧ 1412 - P.card ≤ Q.card ∧
+      3 ^ (1412 - P.card) ≤ ∏ q ∈ Q, q := by
+  sorry
+
+/-- Symmetric version of `erdos307_all_odd_smaller_side`: the smaller-number side is `Q`. -/
+theorem erdos307_all_odd_smaller_side_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (h2 : 2 ∉ P ∪ Q) (hlt : ∏ q ∈ Q, q < ∏ p ∈ P, p) :
+    Odd Q.card ∧ 11 ≤ Q.card ∧ 1412 ≤ (P ∪ Q).card ∧ 1412 - Q.card ≤ P.card ∧
+      3 ^ (1412 - Q.card) ≤ ∏ p ∈ P, p := by
+  sorry
+
+/-- **A nine-prime side avoiding `2` is the larger-number side**: `2 ∉ Q`, `∏ Q < ∏ P`, `1403 ≤ |Q|`. -/
+theorem erdos307_odd_side_nine {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (h9 : P.card = 9) (h2notP : 2 ∉ P) :
+    2 ∉ Q ∧ ∏ q ∈ Q, q < ∏ p ∈ P, p ∧ 1403 ≤ Q.card := by
+  sorry
+
+/-- **Uniform theorem for every odd cardinality `k` of a side `P` avoiding `2`**: `2 ∉ Q`, `Odd Q.card`,
+    `|P ∪ Q| ≥ 1412`, and whichever side `S` of the solution has the smaller product has at least 11
+    primes and leaves the opposite side at least `1412 - |S|` primes (truncated `ℕ`-subtraction). -/
+theorem erdos307_odd_side_uniform {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hodd : Odd P.card) (h2notP : 2 ∉ P) :
+    2 ∉ Q ∧ Odd Q.card ∧ 1412 ≤ (P ∪ Q).card ∧
+      (∏ p ∈ P, p < ∏ q ∈ Q, q → 11 ≤ P.card ∧ 1412 - P.card ≤ Q.card) ∧
+      (∏ q ∈ Q, q < ∏ p ∈ P, p → 11 ≤ Q.card ∧ 1412 - Q.card ≤ P.card) := by
+  sorry
+
+/-- Symmetric version of `erdos307_odd_side_uniform`: the odd-cardinality side avoiding `2` is `Q`. -/
+theorem erdos307_odd_side_uniform_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hodd : Odd Q.card) (h2notQ : 2 ∉ Q) :
+    2 ∉ P ∧ Odd P.card ∧ 1412 ≤ (P ∪ Q).card ∧
+      (∏ p ∈ P, p < ∏ q ∈ Q, q → 11 ≤ P.card ∧ 1412 - P.card ≤ Q.card) ∧
+      (∏ q ∈ Q, q < ∏ p ∈ P, p → 11 ≤ Q.card ∧ 1412 - Q.card ≤ P.card) := by
   sorry
 
 end Erdos307

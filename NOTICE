@@ -1,5 +1,5 @@
-Erdős Problem #307 (Four-Prime Odd Side >= 145, Two-Tail Mod-4 Exclusion, and All-Odd Barriers for
-Odd Sides of at Most 3, 5, 7 Primes) — Lean 4 Proofs
+Erdős Problem #307 (Four-Prime Odd Side >= 145, Two-Tail Mod-4 Exclusion, All-Odd Barriers for Odd
+Sides of at Most 3, 5, 7 Primes, and the Uniform All-Odd Theorem: Smaller Side >= 11 Primes) — Lean 4 Proofs
 Copyright 2026 Nicolas Fernando Martini
 
 This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
@@ -32,8 +32,10 @@ Prior formalizations credited (not imported and not copied as dependencies):
 - EuclidProofs, EuclidProofs/euclid-erdos-307 (commit 15921c36, MIT): parity and mod-4 obstructions
   (`two_mem_P_obstruction`, `both_odd_obstruction`) and the 59-prime cutoff in zero-Mathlib Lean 4; the
   parity law `erdos307_odd_side_forces_all_odd` of this repository is an independent proof.
-- Jurij Kovič, The Arithmetic Derivative and Antiderivative (J. Integer Seq. 15, 2012, Art. 12.3.8):
-  necessary conditions on two-cycles of the arithmetic derivative (Proposition 10).
+- Jurij Kovič, The Arithmetic Derivative and Antiderivative, J. Integer Sequences 15 (2012),
+  Article 12.3.8: necessary conditions on two-cycles of the arithmetic derivative; Proposition 17 (the
+  smaller odd member of a two-cycle has at least nine prime factors) is the bound improved to eleven by
+  `erdos307_all_odd_smaller_side_ge_11` in v0.3.0 of this repository; Propositions 18 and 19 are not used.
 - Yicheng Qiao, YichengQiao/erdos307-lean (commit 658eb1e6): `erdos307_sixtyone` (|P ∪ Q| >= 61)
   and `norm_character` (both mod-4 classes, ported self-containedly here as `twoTail_norm_character`).
 - D. Phillips, duggiephresh/erdos-307 (Zenodo 25167882): C56 (all-odd |P ∪ Q| >= 1414 in Lean 4),
