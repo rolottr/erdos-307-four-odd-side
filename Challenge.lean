@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Challenge Statements for Erdős Problem #307 (`FourOddSide` + `TwoTail` + `OddSides` + `AllOddUniform`)
+# Challenge Statements for Erdős Problem #307 (`FourOddSide` + `TwoTail` + `OddSides` + `AllOddUniform` + `SmallerSide`)
 
 High-trust challenge file importing only `Mathlib`. Every theorem below is stated against the
 exact equation of `FormalConjectures/ErdosProblems/307.lean`
@@ -11,7 +11,7 @@ exact equation of `FormalConjectures/ErdosProblems/307.lean`
 `1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)`.
 
 The full Erdős Problem #307 existence question remains open and is not claimed here.
-The twenty-two `sorry` terms below are the deliberate statement holes verified against `Solution.lean`.
+The thirty `sorry` terms below are the deliberate statement holes verified against `Solution.lean`.
 -/
 
 @[expose] public section
@@ -240,6 +240,80 @@ theorem erdos307_odd_side_uniform_symm {P Q : Finset ℕ}
     2 ∉ P ∧ Odd P.card ∧ 1412 ≤ (P ∪ Q).card ∧
       (∏ p ∈ P, p < ∏ q ∈ Q, q → 11 ≤ P.card ∧ 1412 - P.card ≤ Q.card) ∧
       (∏ q ∈ Q, q < ∏ p ∈ P, p → 11 ≤ Q.card ∧ 1412 - Q.card ≤ P.card) := by
+  sorry
+
+/-! ### 6. The location of the prime `2` across every solution — added in `v0.4.0`
+
+No hypothesis on the prime `2`: `P` is the smaller-number side of any solution
+(`∏ P ≤ ∏ Q`). Proof module: `Erdos307/SmallerSide.lean`.
+-/
+/-- **The smaller-number side of any solution contains the prime `2` or has at least ten prime
+factors** (at least eleven when their number is odd). No hypothesis on the prime `2`. -/
+theorem erdos307_smaller_side_two_or_ge_ten {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) :
+    2 ∈ P ∨ (10 ≤ P.card ∧ (Odd P.card → 11 ≤ P.card)) := by
+  sorry
+
+/-- Symmetric form of `erdos307_smaller_side_two_or_ge_ten`: the smaller-number side is `Q`. -/
+theorem erdos307_smaller_side_two_or_ge_ten_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : ∏ q ∈ Q, q ≤ ∏ p ∈ P, p) :
+    2 ∈ Q ∨ (10 ≤ Q.card ∧ (Odd Q.card → 11 ≤ Q.card)) := by
+  sorry
+
+/-- **A smaller-number side avoiding `2`**: odd cardinality, and the solution is all-odd (at least
+eleven primes, `|P ∪ Q| ≥ 1412`); or even cardinality, and then `2 ∈ Q`, `10 ≤ |P|` and `Q ≠ {2}`. -/
+theorem erdos307_two_free_smaller_side {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2notP : 2 ∉ P)
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) :
+    (Odd P.card ∧ 2 ∉ Q ∧ 11 ≤ P.card ∧ 1412 ≤ (P ∪ Q).card) ∨
+      (Even P.card ∧ 2 ∈ Q ∧ 10 ≤ P.card ∧ Q.card ≠ 1) := by
+  sorry
+
+/-- **The smaller-number side of any solution has at least four prime factors.** -/
+theorem erdos307_smaller_side_ge_four {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) : 4 ≤ P.card := by
+  sorry
+
+/-- Symmetric form of `erdos307_smaller_side_ge_four`: the smaller-number side is `Q`. -/
+theorem erdos307_smaller_side_ge_four_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : ∏ q ∈ Q, q ≤ ∏ p ∈ P, p) : 4 ≤ Q.card := by
+  sorry
+
+/-- **If the larger-number side contains `2`**: the smaller side avoids `2`, has even cardinality
+and at least ten primes, and the larger side is not the singleton `{2}`. -/
+theorem erdos307_two_in_larger_side {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2Q : 2 ∈ Q)
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) : 2 ∉ P ∧ Even P.card ∧ 10 ≤ P.card ∧ Q.card ≠ 1 := by
+  sorry
+
+/-- **If the smaller-number side contains `2`**: it has at least four primes, the other side
+avoids `2`, and the other side has even cardinality. -/
+theorem erdos307_two_in_smaller_side {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2P : 2 ∈ P)
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) : 4 ≤ P.card ∧ 2 ∉ Q ∧ Even Q.card := by
+  sorry
+
+/-- **Trichotomy for the location of `2`** in any solution with smaller-number side `P`: all-odd
+(`P` odd, at least eleven primes, `|P ∪ Q| ≥ 1412`); or `2` in the larger side (`P` even, at
+least ten primes, `Q ≠ {2}`); or `2` in the smaller side (`4 ≤ |P|`, `2 ∉ Q`, `|Q|` even). -/
+theorem erdos307_smaller_side_trichotomy {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) :
+    (2 ∉ P ∪ Q ∧ Odd P.card ∧ 11 ≤ P.card ∧ 1412 ≤ (P ∪ Q).card) ∨
+      (2 ∈ Q ∧ Q.card ≠ 1 ∧ Even P.card ∧ 10 ≤ P.card) ∨
+      (2 ∈ P ∧ 4 ≤ P.card ∧ 2 ∉ Q ∧ Even Q.card) := by
   sorry
 
 end Erdos307

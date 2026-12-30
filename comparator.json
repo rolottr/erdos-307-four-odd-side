@@ -23,7 +23,15 @@
     "Erdos307.erdos307_all_odd_smaller_side_symm",
     "Erdos307.erdos307_odd_side_nine",
     "Erdos307.erdos307_odd_side_uniform",
-    "Erdos307.erdos307_odd_side_uniform_symm"
+    "Erdos307.erdos307_odd_side_uniform_symm",
+    "Erdos307.erdos307_smaller_side_two_or_ge_ten",
+    "Erdos307.erdos307_smaller_side_two_or_ge_ten_symm",
+    "Erdos307.erdos307_two_free_smaller_side",
+    "Erdos307.erdos307_smaller_side_ge_four",
+    "Erdos307.erdos307_smaller_side_ge_four_symm",
+    "Erdos307.erdos307_two_in_larger_side",
+    "Erdos307.erdos307_two_in_smaller_side",
+    "Erdos307.erdos307_smaller_side_trichotomy"
   ],
   "permitted_axioms": [
     "propext",

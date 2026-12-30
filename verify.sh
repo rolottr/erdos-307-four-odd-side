@@ -21,25 +21,25 @@ if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
   lake exe cache get || echo "(cache fetch unavailable; building from source)"
 fi
 
-echo "== 2. elaborating Challenge.lean (exactly 22 deliberate sorry warnings, nothing else)"
+echo "== 2. elaborating Challenge.lean (exactly 30 deliberate sorry warnings, nothing else)"
 rc=0
 lake env lean Challenge.lean > "$tmp/challenge.log" 2>&1 || rc=$?
 [ "$rc" -eq 0 ] || { cat "$tmp/challenge.log"; fail "Challenge.lean did not elaborate (exit $rc)"; }
 n_sorry="$(grep -cE 'declaration uses .sorry.' "$tmp/challenge.log" || true)"
-[ "$n_sorry" -eq 22 ] || { cat "$tmp/challenge.log"; fail "expected 22 sorry warnings in Challenge.lean, found $n_sorry"; }
+[ "$n_sorry" -eq 30 ] || { cat "$tmp/challenge.log"; fail "expected 30 sorry warnings in Challenge.lean, found $n_sorry"; }
 if diag "$tmp/challenge.log" | nodiag | grep -q .; then
   diag "$tmp/challenge.log" | nodiag; fail "unexpected diagnostics in Challenge.lean"
 fi
-echo "PASS: Challenge.lean elaborates with exactly the 22 statement holes"
+echo "PASS: Challenge.lean elaborates with exactly the 30 statement holes"
 
 echo "== 3. building the proof modules and Solution.lean (zero warnings allowed)"
-for mod in Erdos307.Basic Erdos307.PrimeBounds Erdos307.FourOddSide Erdos307.TwoTail Erdos307.Main Erdos307.Witnesses Erdos307.OddSidesLemmas Erdos307.OddSidesData Erdos307.OddSidesTablesR3 Erdos307.OddSidesTablesR57 Erdos307.OddSides Erdos307.AllOddUniformData Erdos307.AllOddUniformTables Erdos307.AllOddUniform Erdos307 Solution; do
+for mod in Erdos307.Basic Erdos307.PrimeBounds Erdos307.FourOddSide Erdos307.TwoTail Erdos307.Main Erdos307.Witnesses Erdos307.OddSidesLemmas Erdos307.OddSidesData Erdos307.OddSidesTablesR3 Erdos307.OddSidesTablesR57 Erdos307.OddSides Erdos307.AllOddUniformData Erdos307.AllOddUniformTables Erdos307.AllOddUniform Erdos307.SmallerSide Erdos307 Solution; do
   rc=0
   LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build "$mod" > "$tmp/build_$mod.log" 2>&1 || rc=$?
   [ "$rc" -eq 0 ] || { cat "$tmp/build_$mod.log"; fail "lake build $mod (exit $rc)"; }
   if diag "$tmp/build_$mod.log" | grep -q .; then cat "$tmp/build_$mod.log"; fail "diagnostics in lake build $mod"; fi
 done
-echo "PASS: 16 modules build with zero warnings"
+echo "PASS: 17 modules build with zero warnings"
 
 echo "== 4. Lean 4 gate (source scan, build, pinned packages, leanchecker kernel replay, out-of-band axiom audit)"
 python3 -B scripts/lean_gate.py \
@@ -93,6 +93,34 @@ python3 -B scripts/lean_gate.py \
   --theorem "Erdos307.AllOddUniform.cofactor_lt" \
   --theorem "Erdos307.AllOddUniform.K8_table" \
   --theorem "Erdos307.AllOddUniform.R1411_mass" \
+  --theorem "Erdos307.erdos307_smaller_side_two_or_ge_ten" \
+  --theorem "Erdos307.erdos307_smaller_side_two_or_ge_ten_symm" \
+  --theorem "Erdos307.erdos307_two_free_smaller_side" \
+  --theorem "Erdos307.erdos307_smaller_side_ge_four" \
+  --theorem "Erdos307.erdos307_smaller_side_ge_four_symm" \
+  --theorem "Erdos307.erdos307_two_in_larger_side" \
+  --theorem "Erdos307.erdos307_two_in_smaller_side" \
+  --theorem "Erdos307.erdos307_smaller_side_trichotomy" \
+  --theorem "Erdos307.SmallerSide.recipSum_pos" \
+  --theorem "Erdos307.SmallerSide.three_le_of_two_notMem" \
+  --theorem "Erdos307.SmallerSide.lt_of_le" \
+  --theorem "Erdos307.SmallerSide.recipSum_gt_one_of_lt" \
+  --theorem "Erdos307.SmallerSide.recipSum_lt_one_of_lt" \
+  --theorem "Erdos307.SmallerSide.inv_le_inv_of_le" \
+  --theorem "Erdos307.SmallerSide.recipSum_lt_one_of_two_mem_card_le_two" \
+  --theorem "Erdos307.SmallerSide.triple_key" \
+  --theorem "Erdos307.SmallerSide.eq_235_of_two_mem_card_three" \
+  --theorem "Erdos307.SmallerSide.not_one" \
+  --theorem "Erdos307.SmallerSide.not_two_singleton" \
+  --theorem "Erdos307.SmallerSide.not_three_two_mem" \
+  --theorem "Erdos307.SmallerSide.smaller_side_ge_four" \
+  --theorem "Erdos307.SmallerSide.two_in_larger_side" \
+  --theorem "Erdos307.SmallerSide.two_free_smaller" \
+  --theorem "Erdos307.SmallerSide.two_in_smaller_side" \
+  --theorem "Erdos307.SmallerSide.smaller_side_two_or_ge_ten" \
+  --theorem "Erdos307.SmallerSide.smaller_side_trichotomy" \
+  --theorem "Erdos307.SmallerSide.witness_even_ten_sharp" \
+  --theorem "Erdos307.SmallerSide.witness_larger_side_six_odd_primes" \
   --theorem "Erdos307.AllOddUniform.R1412_mass" \
   --theorem "Erdos307.AllOddUniform.witness_prefixes"
 
@@ -115,6 +143,17 @@ rc=0
 python3 -O checks/verify_all_odd_uniform.py --plant BOUND_958 > /dev/null 2>&1 || rc=$?
 [ "$rc" -eq 10 ] || fail "verify_all_odd_uniform.py --plant BOUND_958 expected exit 10, got $rc"
 echo "PASS: verify_all_odd_uniform.py main (with the Lean data replay), --self-test, and --plant BOUND_958 (exit 10)"
+python3 -O checks/verify_two_location.py
+python3 -O checks/verify_two_location.py --self-test | tail -1
+rc=0
+python3 -O checks/verify_two_location.py --plant EVEN_BOUND_ELEVEN > /dev/null 2>&1 || rc=$?
+[ "$rc" -eq 10 ] || fail "verify_two_location.py --plant EVEN_BOUND_ELEVEN expected exit 10, got $rc"
+for plant in BONFIOLI_SIX MEMBER_TWO_READ_AS_THREE PAIR_CAP_FOUR_FIFTHS PRODUCT_TRAP Q_ODD_PART_LE_ONE Q_SINGLETON; do
+  rc=0
+  python3 -O checks/verify_two_location.py --plant "$plant" > /dev/null 2>&1 || rc=$?
+  [ "$rc" -eq 10 ] || fail "verify_two_location.py --plant $plant expected exit 10, got $rc"
+done
+echo "PASS: verify_two_location.py main, --self-test, and 7 planted faults (exit 10 each)"
 
 echo "== 6. SHA256SUMS integrity check"
 if command -v sha256sum >/dev/null 2>&1; then

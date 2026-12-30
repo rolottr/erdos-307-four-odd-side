@@ -3,11 +3,11 @@ module
 public import Erdos307
 
 /-!
-# Verified Solutions for Erdős Problem #307 (`FourOddSide` + `TwoTail` + `OddSides` + `AllOddUniform`)
+# Verified Solutions for Erdős Problem #307 (`FourOddSide` + `TwoTail` + `OddSides` + `AllOddUniform` + `SmallerSide`)
 
-Declares the twenty-two public theorems compared against `Challenge.lean` via `comparator.json`,
+Declares the thirty public theorems compared against `Challenge.lean` via `comparator.json`,
 backed by the `*_thm` proofs in `Erdos307/FourOddSide.lean`, `Erdos307/TwoTail.lean`,
-`Erdos307/Main.lean`, `Erdos307/OddSides.lean`, and `Erdos307/AllOddUniform.lean`. Zero `sorry`, zero `admit`, zero `native_decide`, standard axioms
+`Erdos307/Main.lean`, `Erdos307/OddSides.lean`, `Erdos307/AllOddUniform.lean`, and `Erdos307/SmallerSide.lean`. Zero `sorry`, zero `admit`, zero `native_decide`, standard axioms
 `{propext, Classical.choice, Quot.sound}` only.
 -/
 
@@ -204,6 +204,80 @@ theorem erdos307_odd_side_uniform_symm {P Q : Finset ℕ}
       (∏ p ∈ P, p < ∏ q ∈ Q, q → 11 ≤ P.card ∧ 1412 - P.card ≤ Q.card) ∧
       (∏ q ∈ Q, q < ∏ p ∈ P, p → 11 ≤ Q.card ∧ 1412 - Q.card ≤ P.card) :=
   erdos307_odd_side_uniform_symm_thm hP hQ heq hodd h2notQ
+
+/-! ### 6. The location of the prime `2` across every solution — added in `v0.4.0`
+
+No hypothesis on the prime `2`: `P` is the smaller-number side of any solution
+(`∏ P ≤ ∏ Q`). Proof module: `Erdos307/SmallerSide.lean`.
+-/
+/-- **The smaller-number side of any solution contains the prime `2` or has at least ten prime
+factors** (at least eleven when their number is odd). No hypothesis on the prime `2`.  Proved from `erdos307_smaller_side_two_or_ge_ten_thm` (`Erdos307/SmallerSide.lean`). -/
+theorem erdos307_smaller_side_two_or_ge_ten {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) :
+    2 ∈ P ∨ (10 ≤ P.card ∧ (Odd P.card → 11 ≤ P.card)) :=
+  erdos307_smaller_side_two_or_ge_ten_thm hP hQ heq hle
+
+/-- Symmetric form of `erdos307_smaller_side_two_or_ge_ten`: the smaller-number side is `Q`.  Proved from `erdos307_smaller_side_two_or_ge_ten_symm_thm` (`Erdos307/SmallerSide.lean`). -/
+theorem erdos307_smaller_side_two_or_ge_ten_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : ∏ q ∈ Q, q ≤ ∏ p ∈ P, p) :
+    2 ∈ Q ∨ (10 ≤ Q.card ∧ (Odd Q.card → 11 ≤ Q.card)) :=
+  erdos307_smaller_side_two_or_ge_ten_symm_thm hP hQ heq hle
+
+/-- **A smaller-number side avoiding `2`**: odd cardinality, and the solution is all-odd (at least
+eleven primes, `|P ∪ Q| ≥ 1412`); or even cardinality, and then `2 ∈ Q`, `10 ≤ |P|` and `Q ≠ {2}`.  Proved from `erdos307_two_free_smaller_side_thm` (`Erdos307/SmallerSide.lean`). -/
+theorem erdos307_two_free_smaller_side {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2notP : 2 ∉ P)
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) :
+    (Odd P.card ∧ 2 ∉ Q ∧ 11 ≤ P.card ∧ 1412 ≤ (P ∪ Q).card) ∨
+      (Even P.card ∧ 2 ∈ Q ∧ 10 ≤ P.card ∧ Q.card ≠ 1) :=
+  erdos307_two_free_smaller_side_thm hP hQ heq h2notP hle
+
+/-- **The smaller-number side of any solution has at least four prime factors.**  Proved from `erdos307_smaller_side_ge_four_thm` (`Erdos307/SmallerSide.lean`). -/
+theorem erdos307_smaller_side_ge_four {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) : 4 ≤ P.card :=
+  erdos307_smaller_side_ge_four_thm hP hQ heq hle
+
+/-- Symmetric form of `erdos307_smaller_side_ge_four`: the smaller-number side is `Q`.  Proved from `erdos307_smaller_side_ge_four_symm_thm` (`Erdos307/SmallerSide.lean`). -/
+theorem erdos307_smaller_side_ge_four_symm {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : ∏ q ∈ Q, q ≤ ∏ p ∈ P, p) : 4 ≤ Q.card :=
+  erdos307_smaller_side_ge_four_symm_thm hP hQ heq hle
+
+/-- **If the larger-number side contains `2`**: the smaller side avoids `2`, has even cardinality
+and at least ten primes, and the larger side is not the singleton `{2}`.  Proved from `erdos307_two_in_larger_side_thm` (`Erdos307/SmallerSide.lean`). -/
+theorem erdos307_two_in_larger_side {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2Q : 2 ∈ Q)
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) : 2 ∉ P ∧ Even P.card ∧ 10 ≤ P.card ∧ Q.card ≠ 1 :=
+  erdos307_two_in_larger_side_thm hP hQ heq h2Q hle
+
+/-- **If the smaller-number side contains `2`**: it has at least four primes, the other side
+avoids `2`, and the other side has even cardinality.  Proved from `erdos307_two_in_smaller_side_thm` (`Erdos307/SmallerSide.lean`). -/
+theorem erdos307_two_in_smaller_side {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (h2P : 2 ∈ P)
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) : 4 ≤ P.card ∧ 2 ∉ Q ∧ Even Q.card :=
+  erdos307_two_in_smaller_side_thm hP hQ heq h2P hle
+
+/-- **Trichotomy for the location of `2`** in any solution with smaller-number side `P`: all-odd
+(`P` odd, at least eleven primes, `|P ∪ Q| ≥ 1412`); or `2` in the larger side (`P` even, at
+least ten primes, `Q ≠ {2}`); or `2` in the smaller side (`4 ≤ |P|`, `2 ∉ Q`, `|Q|` even).  Proved from `erdos307_smaller_side_trichotomy_thm` (`Erdos307/SmallerSide.lean`). -/
+theorem erdos307_smaller_side_trichotomy {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hle : ∏ p ∈ P, p ≤ ∏ q ∈ Q, q) :
+    (2 ∉ P ∪ Q ∧ Odd P.card ∧ 11 ≤ P.card ∧ 1412 ≤ (P ∪ Q).card) ∨
+      (2 ∈ Q ∧ Q.card ≠ 1 ∧ Even P.card ∧ 10 ≤ P.card) ∨
+      (2 ∈ P ∧ 4 ≤ P.card ∧ 2 ∉ Q ∧ Even Q.card) :=
+  erdos307_smaller_side_trichotomy_thm hP hQ heq hle
 
 end Erdos307
 
